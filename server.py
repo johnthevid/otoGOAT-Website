@@ -122,17 +122,20 @@ class Handler(BaseHTTPRequestHandler):
                     fields = [data[k].strip() for k in ("vehicle", "branch", "service", "contact")]
                     if fields[1] not in BRANCHES or any(not s or len(s) > 200 for s in fields):
                         raise ValueError
+                    plan = data.get("plan", "")
+                    if not isinstance(plan, str) or len(plan) > 2000:
+                        raise ValueError
                     if self.path == "/api/bookings":
                         db.execute("BEGIN IMMEDIATE")
                         day, slot = data["day"], data["time"]
                         if not day or slot not in schedule(day, fields[1])["slots"]:
                             raise ValueError
                         reference = secrets.token_hex(6).upper()
-                        db.execute("INSERT INTO bookings(vehicle,branch,service,contact,day,time,reference) VALUES(?,?,?,?,?,?,?)",
-                                   (*fields, day, slot, reference))
+                        db.execute("INSERT INTO bookings(vehicle,branch,service,contact,day,time,reference,plan) VALUES(?,?,?,?,?,?,?,?)",
+                                   (*fields, day, slot, reference, plan))
                         db.commit()
                         return self.reply(201, {"reference": reference})
-                    db.execute("INSERT INTO inquiries(vehicle,branch,service,contact) VALUES(?,?,?,?)", fields)
+                    db.execute("INSERT INTO inquiries(vehicle,branch,service,contact,plan) VALUES(?,?,?,?,?)", (*fields, plan))
                 elif self.path == "/api/cancel-booking":
                     if not db.execute("UPDATE bookings SET cancelled=1 WHERE reference=?", (data["reference"],)).rowcount:
                         return self.reply(404, {})
@@ -167,6 +170,10 @@ if __name__ == "__main__":
             CREATE TABLE IF NOT EXISTS inquiries(id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
               vehicle TEXT, branch TEXT, service TEXT, contact TEXT, status TEXT DEFAULT 'New');
         """)
+        for table in ("inquiries", "bookings"):
+            if "plan" not in {row[1] for row in db.execute(f"PRAGMA table_info({table})")}:
+                db.execute(f"ALTER TABLE {table} ADD COLUMN plan TEXT NOT NULL DEFAULT ''")
+        db.commit()
     password = os.getenv("OTOGOAT_STAFF_PASSWORD") or secrets.token_urlsafe(18)
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     server.auth = b"Basic " + base64.b64encode(("staff:" + password).encode())

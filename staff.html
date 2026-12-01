@@ -30,6 +30,7 @@ function render() {
     const card = node('article','');
     card.append(node('h3',booking.day + ' · ' + booking.time + ' Manila'),
       node('p',[booking.branch,booking.vehicle,booking.service,booking.contact,booking.reference].join(' · ')));
+    if (booking.plan) card.append(node('p',booking.plan));
     if (booking.cancelled) card.append(node('strong','Cancelled'));
     else {
       const cancel = node('button','Cancel reservation');
@@ -70,6 +71,7 @@ function render() {
     };
     label.append(select);
     card.append(node('h3', row.vehicle),node('p',[row.branch,row.service,row.contact,row.created + ' UTC'].join('\n')),label);
+    if (row.plan) card.append(node('p',row.plan));
     el('rows').append(card);
   }
 }

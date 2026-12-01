@@ -29,12 +29,15 @@ $('quoteForm').onsubmit = async event => {
     const {reference} = await post(booking ? 'bookings' : 'inquiries', {
       day: $('bookingDay').value, time: $('bookingTime').value,
       vehicle: $('quoteVehicle').value, service: $('quoteService').value,
-      contact: $('contact').value, branch: $('quoteBranch').value
+      plan: $('planNotes').textContent, contact: $('contact').value, branch: $('quoteBranch').value
     });
     $('quoteResult').textContent = booking
       ? 'Assessment reserved at ' + $('quoteBranch').value + ' on ' + $('bookingDay').value + ' at ' + $('bookingTime').value + ' (Manila). Reference: ' + reference
       : 'Your inquiry was saved for the staff team.';
     form.reset();
+    $('inquiryPlan').hidden = true;
+    $('planNotes').textContent = '';
+    sessionStorage.removeItem('quoteRecommendation');
     syncBooking();
   } catch (error) {
     if (error.status === 409) {
@@ -59,7 +62,7 @@ async function syncBooking() {
   if (undecided.selected) $('quoteBranch').selectedIndex = 0;
   const times = $('bookingTime');
   times.replaceChildren(new Option('Select a time', ''));
-  $('bookingNotice').textContent = 'Checking availability�';
+  $('bookingNotice').textContent = 'Checking availability…';
   try {
     const query = new URLSearchParams({branch:$('quoteBranch').value, day:$('bookingDay').value});
     const response = await fetch('/api/availability?' + query);
@@ -136,14 +139,15 @@ if (page === 'quote') {
     const saved = JSON.parse(sessionStorage.getItem('quoteRecommendation') || '{}');
     $('quoteVehicle').value = saved.vehicle || '';
     $('quoteService').value = saved.service || '';
-    sessionStorage.removeItem('quoteRecommendation');
+    $('planNotes').textContent = saved.notes || '';
+    $('inquiryPlan').hidden = !saved.notes;
   }
 }
 if (page === 'home') {
   for (const link of document.querySelectorAll('a[href^="/?page="]')) {
     const params = new URL(link.href).searchParams;
     const section = params.get('page');
-    link.href = '#' + section;
+    link.href = new URL(link.href).hash || '#' + section;
     if (section === 'quote') {
       link.addEventListener('click', () => {
         if (params.has('service')) $('quoteService').value = params.get('service');
@@ -198,12 +202,13 @@ $('locate').onclick = async () => {
   button.setAttribute('aria-busy','true');
   button.textContent = 'Searching';
   $('branchResult').hidden = true;
-  $('locationResult').textContent = 'Finding the nearest branch�';
+  $('locationResult').textContent = 'Finding the nearest branch…';
   await new Promise(resolve => setTimeout(resolve, 750));
   finderBranch.value = 'New Manila';
   updateBranchLinks();
   $('locationResult').textContent = 'Branch found: New Manila (demo result).';
-  button.textContent = 'Find nearest branch';
+  button.hidden = true;
+  finderBranch.labels[0].textContent = 'Choose your branch';
   button.removeAttribute('aria-busy');
   button.disabled = finderBranch.disabled = false;
 };
@@ -216,32 +221,64 @@ $('branchBooking').onclick = () => {
 };
 updateBranchLinks();
 
-const demoRates = [25000, 3500, 6000, 12000, null];
-const peso = new Intl.NumberFormat('en-PH', {style:'currency', currency:'PHP', maximumFractionDigits:0});
-services.forEach(([name], index) => {
-  const label = document.createElement('label');
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.value = index;
-  const price = document.createElement('small');
-  price.textContent = demoRates[index] === null ? 'Assessment' : peso.format(demoRates[index]);
-  label.append(box, document.createTextNode(name), price);
-  $('calcOptions').append(label);
-});
-const selections = () => [...$('calcOptions').querySelectorAll(':checked')].map(box => Number(box.value));
-function calculate() {
-  const items = selections();
-  const subtotal = items.reduce((sum,i) => sum + (demoRates[i] || 0), 0);
-  $('estimate').textContent = 'Demo subtotal: ' + peso.format(subtotal) +
-    (items.some(i => demoRates[i] === null) ? ' + restoration assessment' : '');
-  $('applyEstimate').disabled = !items.length;
-}
-$('calcOptions').onchange = calculate;
-$('applyEstimate').onclick = () => {
-  $('quoteService').value = selections().map(i => services[i][0]).join(', ');
-  $('quoteVehicle').focus();
+const models = {
+  Toyota: [['Vios','Sedan'],['Fortuner','SUV'],['Hilux','Pickup']],
+  Honda: [['City','Sedan'],['CR-V','SUV'],['Brio','Hatchback']],
+  Mitsubishi: [['Mirage G4','Sedan'],['Montero Sport','SUV'],['Triton','Pickup']],
+  Nissan: [['Almera','Sedan'],['Terra','SUV'],['Navara','Pickup']],
+  Ford: [['Mustang','Coupe'],['Everest','SUV'],['Ranger','Pickup']]
 };
-calculate();
+Object.keys(models).forEach(make => $('make').add(new Option(make,make)));
+$('make').onchange = () => {
+  const choices = models[$('make').value] || [];
+  $('vehicle').replaceChildren(new Option('Choose a model',''));
+  choices.forEach(([model,type]) => $('vehicle').add(new Option(model + ' · ' + type,model)));
+  $('vehicle').disabled = !choices.length;
+};
+const peso = new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:0});
+let currentPlan;
+function buildPlan(selected) {
+  const make = $('make').value;
+  const [model,type] = models[make].find(([name]) => name === $('vehicle').value);
+  const sizeFactor = {Sedan:1,Hatchback:.9,Coupe:1,SUV:1.25,Pickup:1.3}[type];
+  const usage = $('usage').value;
+  const budget = $('budget').value;
+  const tier = ['Essential protection','Balanced package','Maximum protection','Flexible'].indexOf(budget);
+  const coverage = ['Targeted coverage','Standard coverage','Extended coverage','Standard coverage'][tier];
+  const factor = [.75,1,1.4,1][tier];
+  const notes = [make + ' ' + model + ' · ' + type,usage + ' · ' + budget,coverage];
+  const lines = $('costLines');
+  lines.replaceChildren();
+  let total = 0;
+  const names = [];
+  for (const goal of selected) {
+    const name = goals[goal][1];
+    names.push(name);
+    // Heavier use adds coverage to the surfaces exposed to wear.
+    const wear = usage === 'Off-road / utility' && [0,2,3].includes(goal) ? 1.25 :
+      usage === 'Daily driver' && [0,3].includes(goal) ? 1.1 :
+      usage === 'Weekend / performance car' && goal === 0 ? 1.15 : 1;
+    const base = [25000,6000,12000,3500,null][goal];
+    const cost = base === null ? null : Math.round(base * sizeFactor * factor * wear / 100) * 100;
+    total += cost || 0;
+    const price = cost === null ? 'Assessment needed' : peso.format(cost);
+    const row = document.createElement('p');
+    const value = document.createElement('b');
+    value.textContent = price;
+    row.append(name,value);lines.append(row);
+    notes.push(name + ' · ' + price);
+  }
+  const estimate = total ? 'Estimated total: ' + peso.format(total) +
+    (selected.includes(4) ? ' + restoration assessment' : '') : 'Restoration estimate after assessment';
+  $('results').textContent = notes.slice(0,3).join(' · ');
+  $('estimate').textContent = estimate;
+  currentPlan = {vehicle:make + ' ' + model,service:names.join(', '),
+    notes:notes.concat(estimate,'Illustrative demo pricing.').join('\n')};
+}
+$('useRecommendation').onclick = () => {
+  sessionStorage.setItem('quoteRecommendation',JSON.stringify(currentPlan));
+  location.assign('/?page=quote&recommendation=1');
+};
 
 syncBooking();
 
