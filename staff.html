@@ -1,6 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT Staff</title><style>
 *{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font:16px/1.5 Arial,sans-serif}header,main{padding:1.5rem max(5vw,1rem)}header{background:black;border-bottom:1px solid #383838}header img{width:180px;vertical-align:middle}main{max-width:1150px;margin:auto}h1,h2{line-height:1.1}h1{font-size:clamp(2rem,6vw,4rem);font-style:italic}p{color:#ccc}.metrics,#rows{display:grid;gap:12px}.metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}article,.metric{background:#191919;border:1px solid #383838;border-radius:6px;padding:16px;overflow-wrap:anywhere}.metric strong{display:block;font-size:2rem}button,select{padding:10px;background:#222;color:white;border:1px solid #777;font:inherit}button{cursor:pointer}label{display:inline-block;margin:0 12px 12px 0}article h3{margin:0}#rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}article p{white-space:pre-line}button:focus-visible,select:focus-visible{outline:2px solid white}
-</style></head><body><header><img src="/assets/logo.webp" alt="OtoGOAT"></header><main><h1>Staff back office</h1><h2>Website activity</h2><p>All branches · All time on this computer. Page views count page loads. CTA clicks count marked action links and recommendation requests. Quiz completions count visits to the results step.</p><div class="metrics" id="metrics"></div><p>Inquiry rate = saved inquiries ÷ page views. Repeat visits and submissions count.</p><h2>Inquiry inbox</h2><label>Branch <select id="branch"><option value="">All branches</option></select></label><button id="refresh">Refresh</button><p id="notice" role="status"></p><div id="rows"></div></main><script>
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.visit-site{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #777;border-radius:4px;color:#fff;text-decoration:none;font-weight:700}
+.visit-site:hover{background:#222}.visit-site:focus-visible{outline:2px solid white;outline-offset:3px}
+</style></head><body><header><img src="/assets/logo.webp" alt="OtoGOAT"><a class="visit-site" href="/">Visit site</a></header><main><h1>Staff back office</h1><h2>Website activity</h2><p>All branches · All time on this computer. Page views count page loads. CTA clicks count marked action links and recommendation requests. Quiz completions count visits to the results step.</p><div class="metrics" id="metrics"></div><p>Inquiry rate = saved inquiries ÷ page views. Repeat visits and submissions count.</p><h2>Inquiry inbox</h2><label>Branch <select id="branch"><option value="">All branches</option></select></label><button id="refresh">Refresh</button><p id="notice" role="status"></p><div id="rows"></div><h2>Assessment appointments</h2><div id="appointments"></div></main><script>
 const el = id => document.getElementById(id);
 let records;
 function node(tag, text) {
@@ -19,6 +22,30 @@ function render() {
     card.className = 'metric';
     card.append(node('strong', value));
     el('metrics').append(card);
+  }
+  const appointments = records.bookings.filter(b => !el('branch').value || b.branch === el('branch').value);
+  el('appointments').replaceChildren();
+  if (!appointments.length) el('appointments').append(node('p','No appointments for this selection.'));
+  for (const booking of appointments) {
+    const card = node('article','');
+    card.append(node('h3',booking.day + ' · ' + booking.time + ' Manila'),
+      node('p',[booking.branch,booking.vehicle,booking.service,booking.contact,booking.reference].join(' · ')));
+    if (booking.cancelled) card.append(node('strong','Cancelled'));
+    else {
+      const cancel = node('button','Cancel reservation');
+      cancel.onclick = async () => {
+        if (!confirm('Cancel this reservation and release the time?')) return;
+        cancel.disabled = true;
+        try {
+          const response = await fetch('/api/cancel-booking',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({reference:booking.reference})});
+          if (!response.ok) throw new Error();
+          await refresh();
+        } catch { cancel.disabled = false; el('notice').textContent = 'Could not confirm cancellation. Refresh to check.'; }
+      };
+      card.append(cancel);
+    }
+    el('appointments').append(card);
   }
   el('rows').replaceChildren();
   const filtered = records.inquiries.filter(row => !el('branch').value || row.branch === el('branch').value);

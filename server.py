@@ -9,7 +9,8 @@ import sqlite3
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
+from datetime import date, datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv("OTOGOAT_DATA_DIR") or Path.home() / "AppData/Local/OtoGOAT")
@@ -17,6 +18,23 @@ BRANCHES = ("New Manila", "Ortigas Extension", "Novaliches", "Not sure yet")
 STATUSES = ("New", "Contacted", "Quoted", "Closed")
 CARS = {'porsche', 'green-suv', 'blue-crossover', 'olive-sedan', 'tesla-red', 'motorcycle', 'mustang', 'green-mustang'}
 PORT = int(os.getenv("OTOGOAT_PORT", "8000"))
+
+
+MANILA = timezone(timedelta(hours=8))
+SLOT_TIMES = tuple(f"{hour:02d}:00" for hour in range(9, 17))
+
+
+def schedule(day, branch):
+    now = datetime.now(MANILA)
+    first = now.date()
+    last = first + timedelta(days=30)
+    if not day:
+        day = first.isoformat()
+    chosen = date.fromisoformat(day)
+    if branch not in BRANCHES[:-1] or day != chosen.isoformat() or not first <= chosen <= last:
+        raise ValueError
+    slots = [t for t in SLOT_TIMES if chosen > first or t > now.strftime("%H:%M")]
+    return dict(day=day, first=first.isoformat(), last=last.isoformat(), slots=slots)
 
 
 def connect():
@@ -56,13 +74,25 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path in ("/staff", "/api/staff") and not self.staff():
             return
+        if path == "/api/availability":
+            query = parse_qs(urlsplit(self.path).query)
+            try:
+                branch = query["branch"][0]
+                result = schedule(query.get("day", [""])[0], branch)
+                with closing(connect()) as db:
+                    taken = {r[0] for r in db.execute("SELECT time FROM bookings WHERE branch=? AND day=? AND cancelled=0", (branch, result["day"]))}
+                result["slots"] = [t for t in result["slots"] if t not in taken]
+                return self.reply(200, result)
+            except (KeyError, ValueError):
+                return self.reply(400, {})
         if path == "/api/staff":
             with closing(connect()) as db, db:
                 db.execute("BEGIN")
                 counts = dict(db.execute("SELECT kind,count(*) FROM events GROUP BY kind"))
+                bookings = [dict(r) for r in db.execute("SELECT * FROM bookings ORDER BY day,time,branch")]
                 rows = [dict(r) for r in db.execute("SELECT * FROM inquiries ORDER BY id DESC")]
-            return self.reply(200, dict(counts=counts, inquiries=rows, statuses=STATUSES, branches=BRANCHES))
-        media = {f"/assets/{slug}.webp" for slug in CARS | {"logo", "hero-poster"}}
+            return self.reply(200, dict(bookings=bookings, counts=counts, inquiries=rows, statuses=STATUSES, branches=BRANCHES))
+        media = {f"/assets/{slug}.webp" for slug in CARS | {"logo", "hero-poster", "new-manila"}}
         media.update(("/assets/hero.mp4", "/assets/lamborghini.mp4"))
         if path == "/api/media":
             return self.reply(200, sorted(p for p in media if (ROOT / p[1:]).is_file()))
@@ -78,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
             return self.reply(403, {})
-        if self.path == "/api/status" and not self.staff():
+        if self.path in ("/api/status", "/api/cancel-booking") and not self.staff():
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -88,11 +118,24 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise ValueError
             with closing(connect()) as db, db:
-                if self.path == "/api/inquiries":
+                if self.path in ("/api/inquiries", "/api/bookings"):
                     fields = [data[k].strip() for k in ("vehicle", "branch", "service", "contact")]
                     if fields[1] not in BRANCHES or any(not s or len(s) > 200 for s in fields):
                         raise ValueError
+                    if self.path == "/api/bookings":
+                        db.execute("BEGIN IMMEDIATE")
+                        day, slot = data["day"], data["time"]
+                        if not day or slot not in schedule(day, fields[1])["slots"]:
+                            raise ValueError
+                        reference = secrets.token_hex(6).upper()
+                        db.execute("INSERT INTO bookings(vehicle,branch,service,contact,day,time,reference) VALUES(?,?,?,?,?,?,?)",
+                                   (*fields, day, slot, reference))
+                        db.commit()
+                        return self.reply(201, {"reference": reference})
                     db.execute("INSERT INTO inquiries(vehicle,branch,service,contact) VALUES(?,?,?,?)", fields)
+                elif self.path == "/api/cancel-booking":
+                    if not db.execute("UPDATE bookings SET cancelled=1 WHERE reference=?", (data["reference"],)).rowcount:
+                        return self.reply(404, {})
                 elif self.path == "/api/events":
                     if data["kind"] not in ("view", "cta", "quiz"):
                         raise ValueError
@@ -106,6 +149,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(404, {})
         except (ValueError, KeyError, AttributeError, TypeError, OverflowError):
             return self.reply(400, {})
+        except sqlite3.IntegrityError:
+            return self.reply(409, {})
         except sqlite3.Error:
             return self.reply(503, {})
         self.reply(200, {"ok": True})
@@ -115,6 +160,9 @@ if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
         db.executescript("""
+            CREATE TABLE IF NOT EXISTS bookings(reference TEXT PRIMARY KEY, vehicle TEXT NOT NULL, branch TEXT NOT NULL,
+              service TEXT NOT NULL, contact TEXT NOT NULL, day TEXT NOT NULL, time TEXT NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0);
+            CREATE UNIQUE INDEX IF NOT EXISTS active_branch_slot ON bookings(branch,day,time) WHERE cancelled=0;
             CREATE TABLE IF NOT EXISTS events(kind TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS inquiries(id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
               vehicle TEXT, branch TEXT, service TEXT, contact TEXT, status TEXT DEFAULT 'New');
