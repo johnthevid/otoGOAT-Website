@@ -34,11 +34,21 @@ $('quoteForm').onsubmit = async event => {
     $('quoteResult').textContent = booking
       ? 'Assessment reserved at ' + $('quoteBranch').value + ' on ' + $('bookingDay').value + ' at ' + $('bookingTime').value + ' (Manila). Reference: ' + reference
       : 'Your inquiry was saved for the staff team.';
-    form.reset();
-    $('inquiryPlan').hidden = true;
-    $('planNotes').textContent = '';
-    sessionStorage.removeItem('quoteRecommendation');
-    syncBooking();
+    if (booking) {
+      $('confirmedSlot').textContent = $('quoteResult').textContent;
+      form.reset();
+      $('inquirySent').hidden = true;
+      $('inquiryPlan').hidden = true;
+      $('planNotes').textContent = '';
+      sessionStorage.removeItem('quoteRecommendation');
+      $('bookingThanks').showModal();
+    } else {
+      $('requestType').value = 'booking';
+      $('inquirySent').hidden = false;
+      $('inquirySent').scrollIntoView({block:'center'});
+      $('bookingDay').disabled = false;
+    }
+    await syncBooking();
   } catch (error) {
     if (error.status === 409) {
       $('quoteResult').textContent = 'That time was just reserved. Please choose another.';
@@ -58,7 +68,7 @@ async function syncBooking() {
   button.textContent = booking ? 'Reserve assessment' : 'Send inquiry';
   const undecided = Array.from($('quoteBranch').options).at(-1);
   undecided.disabled = booking;
-  if (!booking) return;
+  if (!booking) { $('inquirySent').hidden = true; return; }
   if (undecided.selected) $('quoteBranch').selectedIndex = 0;
   const times = $('bookingTime');
   times.replaceChildren(new Option('Select a time', ''));
@@ -287,3 +297,31 @@ $('finishSlider').addEventListener('input', event => {
   $('finishFrame').style.setProperty('--split', slider.value + '%');
   slider.setAttribute('aria-valuetext', slider.value + ' percent simulated before finish');
 });
+
+function startPlanner(serviceKey) {
+  const keys = ['ppf','tint','coating','detailing','restoration'];
+  const selected = keys.indexOf(serviceKey);
+  for (const input of $('concerns').querySelectorAll('input')) {
+    input.checked = Number(input.value) === selected;
+  }
+  $('selectedService').hidden = selected < 0;
+  $('selectedService').textContent = selected < 0 ? '' : 'Selected service: ' + goals[selected][1];
+  step = selected < 0 ? 1 : 2;
+  render();
+}
+$('guidedPlan').onclick = () => startPlanner();
+const buildExamples = {
+  porsche:'Paint protection film', 'blue-crossover':'Ceramic tint', 'green-mustang':'Paint protection film',
+  'tesla-red':'Auto detailing', 'olive-sedan':'Graphene coating', mustang:'Auto detailing',
+  'green-suv':'Ceramic tint', motorcycle:'Paint protection film'
+};
+function updateBuildComparison(slug) {
+  $('buildBefore').src = $('carImage').src;
+  $('buildSlider').value = 50;
+  $('buildFrame').style.setProperty('--split','50%');
+  $('buildServices').textContent = 'Example service: ' + buildExamples[slug] + '. Work performed on this vehicle is unconfirmed.';
+}
+$('buildSlider').oninput = () => $('buildFrame').style.setProperty('--split',$('buildSlider').value + '%');
+$('closeThanks').onclick = () => $('bookingThanks').close();
+if (page === 'home') $('viewBuilds').href = '#garage';
+$('viewBuilds').onclick = () => $('bookingThanks').close();
