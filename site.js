@@ -36,6 +36,7 @@ async function loadMedia() {
     $('garageContent').hidden = false;
     $('garagePending').hidden = true;
     $('home').style.backgroundImage = 'url(/assets/' + cars[0][1] + '.webp)';
+    video.poster = '/assets/' + cars[0][1] + '.webp';
     cars.forEach(([name], i) => {
       const button = document.createElement('button');
       button.textContent = name;

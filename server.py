@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = Path(os.getenv("OTOGOAT_DATA_DIR") or Path.home() / "AppData/Local/OtoGOAT")
 BRANCHES = ("New Manila", "Ortigas Extension", "Novaliches", "Not sure yet")
 STATUSES = ("New", "Contacted", "Quoted", "Closed")
-CARS = {"porsche", "model-y", "hilux", "mini", "tesla-red", "mustang", "zeekr"}
+CARS = {'porsche', 'green-suv', 'blue-crossover', 'olive-sedan', 'tesla-red', 'motorcycle', 'mustang', 'green-mustang'}
 PORT = int(os.getenv("OTOGOAT_PORT", "8000"))
 
 
