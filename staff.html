@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT Staff</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font:16px/1.5 Arial,sans-serif}header,main{padding:1.5rem max(5vw,1rem)}header{background:black;border-bottom:1px solid #383838}header img{width:180px;vertical-align:middle}main{max-width:1150px;margin:auto}h1,h2{line-height:1.1}h1{font-size:clamp(2rem,6vw,4rem);font-style:italic}p{color:#ccc}.metrics,#rows{display:grid;gap:12px}.metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}article,.metric{background:#191919;border:1px solid #383838;border-radius:6px;padding:16px;overflow-wrap:anywhere}.metric strong{display:block;font-size:2rem}button,select{padding:10px;background:#222;color:white;border:1px solid #777;font:inherit}button{cursor:pointer}label{display:inline-block;margin:0 12px 12px 0}article h3{margin:0}#rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}article p{white-space:pre-line}button:focus-visible,select:focus-visible{outline:2px solid white}
+</style></head><body><header><img src="/assets/logo.webp" alt="OtoGOAT"></header><main><h1>Staff back office</h1><h2>Website activity</h2><p>All branches · All time on this computer. Page views count page loads. CTA clicks count marked action links and recommendation requests. Quiz completions count visits to the results step.</p><div class="metrics" id="metrics"></div><p>Inquiry rate = saved inquiries ÷ page views. Repeat visits and submissions count.</p><h2>Inquiry inbox</h2><label>Branch <select id="branch"><option value="">All branches</option></select></label><button id="refresh">Refresh</button><p id="notice" role="status"></p><div id="rows"></div></main><script>
+const el = id => document.getElementById(id);
+let records;
+function node(tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+function render() {
+  const counts = records.counts;
+  const total = records.inquiries.length;
+  const rate = counts.view ? (100 * total / counts.view).toFixed(1) + '%' : '—';
+  el('metrics').replaceChildren();
+  for (const [label, value] of Object.entries({'Page views': counts.view || 0, 'CTA clicks': counts.cta || 0,
+    'Quiz completions': counts.quiz || 0, 'Inquiries': total, 'Inquiry rate': rate})) {
+    const card = node('div', label);
+    card.className = 'metric';
+    card.append(node('strong', value));
+    el('metrics').append(card);
+  }
+  el('rows').replaceChildren();
+  const filtered = records.inquiries.filter(row => !el('branch').value || row.branch === el('branch').value);
+  el('notice').textContent = filtered.length ? filtered.length + ' inquiries shown.' : 'No inquiries for this selection.';
+  for (const row of filtered) {
+    const card = node('article', '');
+    const label = node('label', 'Status ');
+    const select = document.createElement('select');
+    records.statuses.forEach(status => select.add(new Option(status,status,false,status === row.status)));
+    select.onchange = async () => {
+      select.disabled = true;
+      try {
+        const response = await fetch('/api/status', {method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({id:row.id,status:select.value})});
+        if (!response.ok) throw new Error();
+        row.status = select.value;
+        el('notice').textContent = 'Status saved.';
+      } catch {
+        select.value = row.status;
+        el('notice').textContent = 'Status update could not be confirmed. Refresh to check.';
+      } finally {select.disabled = false;}
+    };
+    label.append(select);
+    card.append(node('h3', row.vehicle),node('p',[row.branch,row.service,row.contact,row.created + ' UTC'].join('\n')),label);
+    el('rows').append(card);
+  }
+}
+async function refresh() {
+  try {
+    const response = await fetch('/api/staff');
+    if (!response.ok) throw new Error();
+    records = await response.json();
+    if (el('branch').options.length === 1) records.branches.forEach(b => el('branch').add(new Option(b,b)));
+    render();
+  } catch {el('notice').textContent = 'Could not load staff records. Please refresh.';}
+}
+el('branch').onchange = render;
+el('refresh').onclick = refresh;
+refresh();
+</script></body></html>
