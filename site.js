@@ -24,6 +24,7 @@ $('quoteForm').onsubmit = async event => {
   const button = form.querySelector('button');
   if (button.disabled) return;
   button.disabled = true;
+  button.setAttribute('aria-busy','true');
   $('quoteResult').classList.remove('message--error');
   try {
     const booking = $('requestType').value === 'booking';
@@ -58,7 +59,7 @@ $('quoteForm').onsubmit = async event => {
       return;
     }
     $('quoteResult').textContent = 'Your inquiry could not be confirmed. Please check your details and connection.';
-  } finally { button.disabled = false; }
+  } finally { button.disabled = false; button.removeAttribute('aria-busy'); }
 };
 let availabilityRequest = 0;
 async function syncBooking() {

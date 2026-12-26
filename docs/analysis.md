@@ -31,6 +31,11 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 | Edges of options were too dark to see (#444) | #777, 3.8 to 1 or more |
 | The headline changed the name to OTOGOAT | The name stays OtoGOAT |
 | The staff page had a different font and different buttons | It uses the same system |
+| The hero text was on the white car from 761px to 1200px, and hard to read | A darker shade at these widths |
+| After a planner step on a phone, the new heading was above the screen | The page moves to the heading |
+| An error stayed after the correction | It goes away when the customer selects an answer |
+| The send button looked the same while it worked | It shows a busy sign |
+| The Escape key did not close the phone menu, and there was no skip link | Both work |
 | Fonts came from Google and could delay the page | Fonts are in the project |
 
 ## Problems that stay
@@ -46,7 +51,10 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 1. If a customer changes the form while it sends, the confirmation can show the wrong booking (tested).
 2. If the connection fails after a booking, the customer sees "just reserved" for their own slot (tested).
 3. After the browser Back button, the booking fields can stay hidden (tested).
-4. The planner has five brands and no "Other". Porsche, Tesla, ZEEKR and Ducati owners cannot finish it (tested).
+4. The booking date starts at today. After 16:00 there are no times, so the customer sees "No times left" (tested).
+5. After an inquiry, the form changes to a booking form without a clear step.
+6. Only the home page has a main heading (H1) for search engines.
+7. The planner has five brands and no "Other". Porsche, Tesla, ZEEKR and Ducati owners cannot finish it (tested).
 
 ### Content that must not go public
 1. The "before" half of each comparison is the same photo, made dull by the computer.

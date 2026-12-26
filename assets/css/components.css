@@ -14,6 +14,9 @@ em{color:var(--color-red);font-style:inherit}
 p{color:var(--color-text-muted);max-width:65ch}
 [hidden]{display:none!important}
 :focus-visible{outline:var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+.skip-link{position:fixed;top:8px;left:8px;z-index:100}
+.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Button: the race cut. The slant is on ::before, so the text stays upright. */
@@ -28,7 +31,7 @@ p{color:var(--color-text-muted);max-width:65ch}
 .btn--block{display:flex;width:calc(100% - 2*var(--slant-overhang))}
 .btn:disabled{color:var(--color-text-muted);cursor:not-allowed;transform:none}
 .btn:disabled::before{background:var(--color-control);border:1.5px solid var(--color-line-control)}
-.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true]{cursor:progress;color:#fff}
 .btn[aria-busy=true]::after{content:"";width:14px;height:14px;border:2px solid #777;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.btn[aria-busy=true]::after{animation:none}}

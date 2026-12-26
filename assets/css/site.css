@@ -61,6 +61,7 @@ main>section{padding:70px var(--gutter);border-bottom:1px solid var(--color-line
 .build-selector .thumbs{margin-bottom:24px}
 
 /* Planner and contact */
+#quiz h3{scroll-margin-top:200px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 #results{margin-bottom:14px}
 #planNotes{white-space:pre-line;font-size:var(--text-small)}
