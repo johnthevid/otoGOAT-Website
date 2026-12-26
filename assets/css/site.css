@@ -105,6 +105,10 @@ html:not([data-page=home]) .intro{display:none}
 @media(max-width:1100px){
  .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* The text is on the car at these widths, so the shade is darker. */
+@media(min-width:761px) and (max-width:1300px){
+ .hero::after{background:linear-gradient(90deg,#000d,#000b 45%,transparent 85%)}
+}
 @media(min-width:761px) and (max-width:940px){
  .masthead{gap:16px;padding-inline:3%}
  .nav{gap:14px}
