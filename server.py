@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid_host():
             return
         path = urlsplit(self.path).path
-        if path in ("/staff", "/api/staff") and not self.staff():
+        if path in ("/staff", "/api/staff", "/brand") and not self.staff():
             return
         if path == "/api/availability":
             query = parse_qs(urlsplit(self.path).query)

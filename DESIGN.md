@@ -83,7 +83,7 @@ components:
 
 # Design System: OtoGOAT
 
-Start the server and open `/brand` to see each part in use. The values are in `assets/css/tokens.css`. The parts are in `assets/css/components.css`. If you change a value, change it there and in this file.
+Start the server, open `/brand` and sign in with the staff password to see each part in use. The values are in `assets/css/tokens.css`. The parts are in `assets/css/components.css`. If you change a value, change it there and in this file.
 
 ## Brand
 
@@ -122,7 +122,7 @@ The headline can be big. The words below it state facts.
 | Film | Paint protection film (PPF) the first time, then PPF |
 | The company | OtoGOAT, also in a headline |
 
-The website does not obey all of these names yet. The label changes wait for the owner's approval.
+The website does not obey all of these names yet. The new names and the service texts in the first table wait for the owner's approval.
 
 ## Logo
 
@@ -131,7 +131,8 @@ The website does not obey all of these names yet. The label changes wait for the
 | `logo-tagline.svg` | Desktop masthead, covers. 260px wide or more is best. Never less than 200px. |
 | `logo.svg` | All sizes below 200px. Never less than 120px. |
 | `logo-on-light.svg` | White and light surfaces |
-| `mark.svg`, `app-icon.svg` | Browser tab and social profiles. New: a crop of the logo. It needs the owner's approval. |
+| `mark.svg`, `app-icon.svg` | Social profiles. New: a crop of the logo. It needs the owner's approval. |
+| `favicon.svg` | Browser tab. New: the arrow alone, because the logo is not clear at 16px. It needs the owner's approval. |
 | `headline.svg` | The home page headline. This is artwork, not a font. |
 | `stripes.svg` | One time on a page, above the main headline |
 
@@ -161,13 +162,13 @@ Black, white and one red. The cars supply all other color.
 ### Primary
 - **Race red** (#e50920): action buttons, the last words of a headline, the selected edge. White text on it has a contrast of 4.78 to 1.
 - **Pressed red** (#c7081b): hover and press.
-- **Red for text** (#ff5360): links in cards and error messages. Its contrast is 5.4 to 1 or more on all surfaces.
+- **Red for text** (#ff5360): links in cards and error messages. Its contrast is 5.1 to 1 or more on all surfaces.
 
 ### Neutral
 - **Masthead** (#000000), **page** (#080808), **panel** (#141414), **control** (#1c1c1c): each step up is a little lighter.
 - **Selected** (#34181b): the chosen option.
-- **Line** (#303030): decoration only. **Control edge** (#777777): 3.8 to 1 or more on all surfaces.
-- **Text** (#ffffff) and **second text** (#c4c4c4): 9.8 to 1 or more.
+- **Line** (#303030): decoration only. **Control edge** (#777777): 3.6 to 1 or more on all surfaces.
+- **Text** (#ffffff) and **second text** (#c4c4c4): 9.3 to 1 or more.
 
 ### Named Rules
 **The One Red Rule.** Red means "go here" or "this is the result". If red is only decoration, remove it.
@@ -178,7 +179,7 @@ Black, white and one red. The cars supply all other color.
 
 **Display Font:** Barlow Condensed 900 italic. **Body Font:** Manrope. Both files are in `assets/fonts/` with their SIL Open Font License. The pages do not call Google.
 
-- **Headline** (900 italic, 40 to 76px, 0.91): capitals, two parts, and the second part is red. Use one for each section.
+- **Headline** (900 italic, 38 to 76px, 0.91): capitals, two parts, and the second part is red. Use one for each section.
 - **Title** (800, 24px, 1.3): the heading of a form step or a panel.
 - **Card title** (800, 20px, 1.3).
 - **Body** (500, 16px, 1.5): a maximum of 65 characters on a line.

@@ -16,7 +16,7 @@ const post = async (path, data) => {
 const track = kind => post('events', {kind}).catch(() => {});
 track('view');
 document.addEventListener('click', event => {
-  if (event.target.closest('a.btn, .card .link, #quote .link, #useRecommendation')) track('cta');
+  if (event.target.closest('a.btn:not(.skip-link), .card .link, #quote .link, #useRecommendation')) track('cta');
 });
 $('quoteForm').onsubmit = async event => {
   event.preventDefault();

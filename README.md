@@ -12,4 +12,4 @@ The garage contains all eight supplied vehicle photographs, including the motorc
 
 ## Design system
 
-Open http://localhost:8000/brand to see the brand and each component. `DESIGN.md` has the rules. `assets/css/tokens.css` has the values, `components.css` has the parts and `site.css` has the page layout. Restart the server after you add a file to `assets/css`, `assets/fonts` or `assets/brand`.
+Open http://localhost:8000/brand to see the brand and each component. Sign in with the staff password. `DESIGN.md` has the rules. `assets/css/tokens.css` has the values, `components.css` has the parts and `site.css` has the page layout. Restart the server after you add a file to `assets/css`, `assets/fonts` or `assets/brand`.

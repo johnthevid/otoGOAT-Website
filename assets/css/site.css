@@ -6,7 +6,7 @@ main>section{padding:70px var(--gutter);border-bottom:1px solid var(--color-line
 
 /* Masthead */
 .masthead{--mast:clamp(72px,6vw,101px);position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:var(--mast);padding:12px 4.2% 12px 7%;background:var(--color-black)}
-.logo-link{display:block;flex:none}
+.logo-link{display:flex;align-items:center;flex:none;min-height:44px}
 .logo{display:block;width:clamp(160px,16vw,270px);height:auto}
 .nav{display:flex;align-items:center;gap:clamp(18px,3.35vw,58px);font-size:clamp(14px,1.15vw,20px);font-weight:700}
 .nav>a:not(.btn){display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-underline-offset:8px}

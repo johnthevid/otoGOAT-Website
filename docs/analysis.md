@@ -28,7 +28,7 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 | Card links were not on one line | Links are at the bottom of each card |
 | Hero facts on a phone were 10px | 12px or more |
 | Errors looked the same as help text | Red text with an icon |
-| Edges of options were too dark to see (#444) | #777, 3.8 to 1 or more |
+| Edges of options were too dark to see (#444) | #777, 3.6 to 1 or more |
 | The headline changed the name to OTOGOAT | The name stays OtoGOAT |
 | The staff page had a different font and different buttons | It uses the same system |
 | The hero text was on the white car from 761px to 1200px, and hard to read | A darker shade at these widths |

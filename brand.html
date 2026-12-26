@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT brand and design system</title><meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/assets/brand/app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/components.css">
 <style>
 /* Layout of this guide only. Every sample uses the real components. */
 .top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--space-6);padding:14px var(--gutter);background:var(--color-black);border-bottom:1px solid var(--color-line);overflow-x:auto}
 .top img{width:130px;height:auto;flex:none}
-.top nav{display:flex;gap:22px;font-size:var(--text-small);font-weight:700}
+.top>a{display:flex;align-items:center;flex:none;min-height:44px}.top nav{flex:none;display:flex;gap:22px;font-size:var(--text-small);font-weight:700}
 .top nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap}.top nav a:hover{color:var(--color-red-text)}
 .cover{padding:var(--space-8) var(--gutter);background:linear-gradient(90deg,#000 20%,#000a 55%,#0000),url(/assets/hero-poster.webp) 70% center/cover}
 .cover h1{margin:0;line-height:0}.cover h1 img{width:min(82vw,560px);height:auto}.cover .ember{width:min(50vw,260px);margin:22px 0}.cover p{max-width:46ch;margin:0;color:#fff;font-size:18px}
@@ -15,10 +15,10 @@ main>section{padding:var(--space-8) var(--gutter);border-top:1px solid var(--col
 main h3{margin:var(--space-7) 0 var(--space-4)}main h2+h3{margin-top:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
 .stage{display:grid;place-items:center;min-height:190px;padding:var(--space-6);border-radius:var(--radius-lg);background:#000;border:1px solid var(--color-line)}
-.stage--light{background:#fff}.stage--photo{background:url(/assets/hero-poster.webp) 30% 45%/auto 260%}
+.stage--light{background:#fff}.stage--photo{background:url(/assets/hero-poster.webp) 0% 40%/auto 200%}
 .stage img{height:auto}
 .logos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4)}
-.logos figure{grid-column:span 6}.logos figure.third{grid-column:span 4}
+.logos figure{grid-column:span 6}.logos figure.third{grid-column:span 3}
 .swatches{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;border-radius:var(--radius-lg);overflow:hidden}
 .swatches>div{grid-column:span 3;min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--text-small);line-height:1.45;box-shadow:inset 0 0 0 1px var(--color-line)}
 .swatches .big{grid-column:span 6;min-height:220px}.swatches b{font-size:17px}.swatches code{font:inherit;font-variant-numeric:tabular-nums}
@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 16px
 .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-4)}.photos img{display:block;width:100%;height:320px;object-fit:cover;border-radius:var(--radius-md)}
 .rules{margin:0;padding:0;list-style:none;color:var(--color-text-muted)}.rules li{display:flex;gap:12px;padding:10px 0;max-width:65ch}.rules .icon{margin-top:2px;width:20px;height:20px;color:#fff}
 .space{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--space-5);font-size:var(--text-caption);color:var(--color-text-muted)}.space i{display:block;margin-bottom:8px;background:var(--color-red)}
-@media(max-width:760px){.two,.photos{grid-template-columns:minmax(0,1fr)}.photos img{height:240px}.logos figure,.logos figure.third{grid-column:1/-1}.swatches>div,.swatches .big{grid-column:span 6;min-height:130px}.specimen{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:760px){.cover{background:linear-gradient(#000b,#000b),url(/assets/hero-poster.webp) 70% center/cover}.top{position:static;flex-wrap:wrap;gap:0;padding-block:8px}.top nav{flex:0 0 100%;flex-wrap:wrap;gap:0 20px}.two,.photos{grid-template-columns:minmax(0,1fr)}.photos img{height:240px}.logos figure,.logos figure.third{grid-column:1/-1}.swatches>div,.swatches .big{grid-column:span 6;min-height:130px}.specimen{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style></head><body>
 <header class="top"><a href="/" aria-label="OtoGOAT website"><img src="/assets/brand/logo.svg" width="1348" height="242" alt=""></a><nav aria-label="Guide"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#shape">Shape and space</a><a href="#components">Components</a><a href="#photo">Photos</a><a href="#voice">Voice</a></nav></header>
 <main>
@@ -38,11 +38,12 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 16px
 
 <section id="logo"><h2>The arrow goes <em>forward.</em></h2><p>The arrow starts in the first O, makes the bar of the t, and points to GOAT. It tells the full story: from zero to greatest.</p>
 <div class="logos">
-<figure><div class="stage"><img src="/assets/brand/logo-tagline.svg" width="360" alt="OtoGOAT logo with tagline"></div><figcaption>Logo with tagline. Minimum width: 200px. Best at 260px or more.</figcaption></figure>
-<figure><div class="stage"><img src="/assets/brand/logo.svg" width="360" alt="OtoGOAT logo"></div><figcaption>Logo. Use it below 200px. Minimum width: 120px.</figcaption></figure>
-<figure class="third"><div class="stage stage--light"><img src="/assets/brand/logo-on-light.svg" width="240" alt="OtoGOAT logo with black letters"></div><figcaption>For light surfaces, invoices and print.</figcaption></figure>
-<figure class="third"><div class="stage stage--photo" role="img" aria-label="Logo on the dark wall of the workshop"><img src="/assets/brand/logo.svg" width="240" alt=""></div><figcaption>On a photo, put the logo on a dark, quiet area.</figcaption></figure>
-<figure class="third"><div class="stage" style="background:var(--color-control)"><img src="/assets/brand/app-icon.svg" width="112" alt="OtoGOAT icon" style="border-radius:22px"></div><figcaption>Icon for the browser tab and social profiles. New: needs approval.</figcaption></figure>
+<figure><div class="stage"><img src="/assets/brand/logo-tagline.svg" width="360" alt="OtoGOAT logo with tagline"></div><figcaption>Logo with tagline. Minimum width: 200px. Best at 260px or more. <a class="link" href="/assets/brand/logo-tagline.svg">logo-tagline.svg</a></figcaption></figure>
+<figure><div class="stage"><img src="/assets/brand/logo.svg" width="360" alt="OtoGOAT logo"></div><figcaption>Logo. Use it below 200px. Minimum width: 120px. <a class="link" href="/assets/brand/logo.svg">logo.svg</a></figcaption></figure>
+<figure class="third"><div class="stage stage--light"><img src="/assets/brand/logo-on-light.svg" width="210" alt="OtoGOAT logo with black letters"></div><figcaption>For light surfaces, invoices and print. <a class="link" href="/assets/brand/logo-on-light.svg">logo-on-light.svg</a></figcaption></figure>
+<figure class="third"><div class="stage stage--photo" role="img" aria-label="Logo on the dark wall of the workshop"><img src="/assets/brand/logo.svg" width="210" alt=""></div><figcaption>On a photo, put the logo on a dark, quiet area.</figcaption></figure>
+<figure class="third"><div class="stage" style="background:var(--color-control)"><img src="/assets/brand/app-icon.svg" width="112" alt="OtoGOAT icon" style="border-radius:22px"></div><figcaption>Icon for social profiles. New: needs approval. <a class="link" href="/assets/brand/app-icon.svg">app-icon.svg</a></figcaption></figure>
+<figure class="third"><div class="stage" style="background:var(--color-control)"><span class="row"><img src="/assets/brand/favicon.svg" width="64" alt="Red arrow icon"><img src="/assets/brand/favicon.svg" width="32" alt=""><img src="/assets/brand/favicon.svg" width="16" alt=""></span></div><figcaption>Browser tab. The arrow alone stays clear at 16px. New: needs approval. <a class="link" href="/assets/brand/favicon.svg">favicon.svg</a></figcaption></figure>
 </div>
 <h3>Rules</h3><ul class="rules">
 <li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Keep clear space on all sides. The space is the height of the small "o".</li>
@@ -65,7 +66,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 16px
 </div><p class="message">Do not use race red for text smaller than 24px on black. Its contrast is 4.19 to 1, and small text needs 4.5 to 1. The logo has its own red, #ED3237. Keep it in the logo only.</p></section>
 
 <section id="type"><h2>Loud headline, <em>plain facts.</em></h2>
-<div class="specimen"><small>Headline<br>Barlow Condensed 900 italic<br>40 to 76px</small><p class="headline" style="color:#fff">Greatness is in <em>the details.</em></p></div>
+<div class="specimen"><small>Headline<br>Barlow Condensed 900 italic<br>38 to 76px</small><p class="headline" style="color:#fff">Greatness is in <em>the details.</em></p></div>
 <div class="specimen"><small>Title<br>Manrope 800, 24px</small><p style="color:#fff;font-size:var(--text-title);font-weight:800;line-height:1.3">What would you like to improve?</p></div>
 <div class="specimen"><small>Card title<br>Manrope 800, 20px</small><p style="color:#fff;font-size:var(--text-card);font-weight:800;line-height:1.3">Paint Protection Film</p></div>
 <div class="specimen"><small>Body<br>Manrope 500, 16px</small><p>Find services suited to your vehicle, driving habits and priorities.</p></div>

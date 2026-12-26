@@ -132,9 +132,9 @@ figcaption{margin-top:10px;color:var(--color-text-muted);font-size:var(--text-sm
 .disclosure summary::-webkit-details-marker{display:none}
 .disclosure summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:transform var(--time-base) var(--ease-out)}
 .disclosure[open] summary::after{transform:rotate(45deg)}
-.price-lines p{display:flex;justify-content:space-between;gap:1rem;margin:14px 0;padding-bottom:8px;border-bottom:1px solid var(--color-line)}
+.price-lines p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:14px 0;padding-bottom:8px;border-bottom:1px solid var(--color-line)}
 .price-lines p:last-child{margin-bottom:0;padding-bottom:0;border:0}
-.price-lines b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-lines b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .price-total{margin:18px 0;color:#fff;font-size:1.45rem;font-weight:800}
 
 /* Dialog */
