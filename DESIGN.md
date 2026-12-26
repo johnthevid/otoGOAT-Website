@@ -1,0 +1,245 @@
+---
+name: OtoGOAT
+description: Zero to Greatest of All Time. Car protection, detailing and restoration.
+colors:
+  race-red: "#e50920"
+  race-red-press: "#c7081b"
+  red-text: "#ff5360"
+  masthead: "#000000"
+  page: "#080808"
+  panel: "#141414"
+  control: "#1c1c1c"
+  selected: "#34181b"
+  line: "#303030"
+  line-control: "#777777"
+  text: "#ffffff"
+  text-muted: "#c4c4c4"
+typography:
+  headline:
+    fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
+    fontSize: "clamp(40px, 5vw, 76px)"
+    fontWeight: 900
+    lineHeight: 0.91
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "24px"
+    fontWeight: 800
+    lineHeight: 1.3
+  card-title:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "20px"
+    fontWeight: 800
+    lineHeight: 1.3
+  body:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.5
+  small:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+  caption:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+rounded:
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+spacing:
+  1: "4px"
+  2: "8px"
+  3: "12px"
+  4: "16px"
+  5: "24px"
+  6: "32px"
+  7: "48px"
+  8: "72px"
+components:
+  button-primary:
+    backgroundColor: "{colors.race-red}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
+    padding: "12px 26px"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "{colors.race-red-press}"
+  panel:
+    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
+  input:
+    backgroundColor: "{colors.control}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
+    padding: "11px 12px"
+    height: "48px"
+  option-selected:
+    backgroundColor: "{colors.selected}"
+    rounded: "{rounded.md}"
+---
+
+# Design System: OtoGOAT
+
+Start the server and open `/brand` to see each part in use. The values are in `assets/css/tokens.css`. The parts are in `assets/css/components.css`. If you change a value, change it there and in this file.
+
+## Brand
+
+**Promise:** We take your car from its condition today to its best condition. Then we help you keep it there.
+
+**Audience:** People in the Philippines who care about their car. Assumption: this includes daily cars and sports cars. The headline speaks to enthusiasts, but the planner lists family cars.
+
+**Personality:** confident, precise, energetic, helpful.
+
+**What the brand is not:** a luxury showroom, a discount car wash, or a tuning shop.
+
+**Audit:** `docs/analysis.md` has the evidence for this section and the list of facts that the owner must supply.
+
+## Voice
+
+The headline can be big. The words below it state facts.
+
+1. Say what the service does. Do not say how amazing it is.
+2. Speak to the owner: "your car". Use "my" only in a button.
+3. Put the limit near the promise: "The final price comes after we inspect your car."
+4. Use one name for one thing.
+
+| Write | Do not write |
+|---|---|
+| A clear film that helps protect your paint from stone chips and light scratches. | The ultimate armor for your ride. |
+| Adds gloss and makes washing easier. | A glossy finish and easier routine maintenance. |
+| We could not send your request. Check your connection and try again. | Your inquiry could not be confirmed. |
+
+| Thing | Name |
+|---|---|
+| The customer's vehicle | car |
+| Price range from the planner | estimate |
+| Price request to the staff | quote |
+| Staff examine the car at a branch | assessment |
+| The action to choose a date | book |
+| Film | Paint protection film (PPF) the first time, then PPF |
+| The company | OtoGOAT, also in a headline |
+
+The website does not obey all of these names yet. The label changes wait for the owner's approval.
+
+## Logo
+
+| File in `assets/brand/` | Use |
+|---|---|
+| `logo-tagline.svg` | Desktop masthead, covers. 260px wide or more is best. Never less than 200px. |
+| `logo.svg` | All sizes below 200px. Never less than 120px. |
+| `logo-on-light.svg` | White and light surfaces |
+| `mark.svg`, `app-icon.svg` | Browser tab and social profiles. New: a crop of the logo. It needs the owner's approval. |
+| `headline.svg` | The home page headline. This is artwork, not a font. |
+| `stripes.svg` | One time on a page, above the main headline |
+
+- Keep clear space on all sides. The space is the height of the small "o".
+- Do not slant the logo, change its colors, add a glow or set the name in a font to replace it.
+- The arrow always points right. It shows progress from zero to greatest.
+- The SVG files are traces of the supplied pictures. The owner must supply: the original vector logo.
+
+## Overview
+
+**Creative North Star: "The Night Bay"**
+
+The page is a dark workshop at night. Light falls on clean paint, and one red line shows the way out. The interface stays black and quiet, so the car is the brightest thing on the screen.
+
+Speed comes from three signs only: the race cut on buttons, the italic headline and the arrow. All other parts are square and calm.
+
+**Key Characteristics:**
+- Black surfaces, one red, white text
+- Slanted actions, square content
+- Big italic headlines, plain small text
+- Real workshop photos with sharp reflections
+
+## Colors
+
+Black, white and one red. The cars supply all other color.
+
+### Primary
+- **Race red** (#e50920): action buttons, the last words of a headline, the selected edge. White text on it has a contrast of 4.78 to 1.
+- **Pressed red** (#c7081b): hover and press.
+- **Red for text** (#ff5360): links in cards and error messages. Its contrast is 5.4 to 1 or more on all surfaces.
+
+### Neutral
+- **Masthead** (#000000), **page** (#080808), **panel** (#141414), **control** (#1c1c1c): each step up is a little lighter.
+- **Selected** (#34181b): the chosen option.
+- **Line** (#303030): decoration only. **Control edge** (#777777): 3.8 to 1 or more on all surfaces.
+- **Text** (#ffffff) and **second text** (#c4c4c4): 9.8 to 1 or more.
+
+### Named Rules
+**The One Red Rule.** Red means "go here" or "this is the result". If red is only decoration, remove it.
+**The 24 Pixel Rule.** Do not use race red for text smaller than 24px. Its contrast on the page is 4.19 to 1. Use #ff5360.
+**The Logo Red Rule.** The logo has its own red (#ed3237). Keep it in the logo files.
+
+## Typography
+
+**Display Font:** Barlow Condensed 900 italic. **Body Font:** Manrope. Both files are in `assets/fonts/` with their SIL Open Font License. The pages do not call Google.
+
+- **Headline** (900 italic, 40 to 76px, 0.91): capitals, two parts, and the second part is red. Use one for each section.
+- **Title** (800, 24px, 1.3): the heading of a form step or a panel.
+- **Card title** (800, 20px, 1.3).
+- **Body** (500, 16px, 1.5): a maximum of 65 characters on a line.
+- **Small** (14px) and **caption** (13px): help text. Nothing on the site is smaller than 12px.
+
+**The Name Rule.** Headlines use capitals, but the name does not. Put it in `class="brand-name"`.
+
+## Layout
+
+- The side margin is 5% on desktop and 6% on a phone. The masthead and the hero keep the margins of the approved design.
+- The layout changes at 1100px (service cards) and 760px (phone).
+- Space uses the steps 4, 8, 12, 16, 24, 32, 48 and 72. Some values from the approved design, such as 14px between cards, stay as they are.
+- A form or tool has a headline on the left and a panel on the right. On a phone they stack.
+
+## Elevation & Depth
+
+There are no shadows on panels. A lighter black shows that a part is nearer. Only the round handle of the comparison has a shadow (`0 2px 9px #0006`), because it is on a photo. The ember line has the only glow.
+
+## Shapes
+
+- **The race cut:** action buttons slant 17 degrees. The slant is on the background, so the text stays upright. Cards, forms and photos never slant.
+- Corners are 4px (buttons, inputs, tags), 6px (photos, options, thumbnails) and 8px (panels, dialogs).
+- A slanted button goes 8px past its box. `.btn` has a margin for this. In a full-width space, use `.btn--block`.
+
+## Components
+
+- **Button** (`.btn`, `.btn--secondary`, `.btn--block`): 48px high. Hover: darker red and 2px up. Focus: white 2px outline. Disabled: gray with an edge. Busy: set `aria-busy="true"`. Use one red button in each section.
+- **Link** (`.link`, `.link--red`): underlined, with a 44px touch area.
+- **Panel and card** (`.panel`, `.card`): the link of a card is always at the bottom.
+- **Field** (`.field`): the label is above the input. The edge is white on hover and red when the value is wrong.
+- **Option** (`.option`): the full row is the touch area. The chosen row has a red tint and a checked box.
+- **Steps** (`.steps`): the current step is red and has `aria-current="step"`.
+- **Message** (`.message`, `.message--error`, `.confirm`): an error has an icon, not only a color.
+- **Segmented control** (`.segmented`), **vehicle picker** (`.thumbs`), **disclosure** (`.disclosure`), **dialog** (`.dialog`).
+- **Finish comparison** (`.compare`): set `--split` from the range input. Use two real photos of the same car, angle and light.
+- **Icons** (`assets/brand/icons.svg`): line icons, 24px grid. Use `<svg class="icon"><use href="/assets/brand/icons.svg#pin"/></svg>`.
+
+### Photos
+1. Show sharp light lines in clean paint. The reflection is the proof.
+2. Use the real, dark workshop. Do not use stock photos.
+3. Put the camera low and near the car.
+4. Let the paint be the only strong color. Keep the true paint color.
+5. Hide the plate number and the personal items of the owner.
+6. Show hands at work: film, squeegee, wash.
+
+### Motion
+- 180ms for hover and press. 280ms for open, close and confirm. 720ms for the intro arrow only.
+- The arrow moves from left to right. The ember line is under the main headline only.
+- If the visitor asks for reduced motion, the intro, the hero video, the ember movement and the transitions stop.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use the names in `tokens.css`. Add a token before you add a new color.
+- **Do** make red the last words of a headline.
+- **Do** keep each touch area 44px high or more.
+- **Do** show real work with the consent of the car owner.
+
+### Don't:
+- **Don't** slant cards, forms, photos or the logo.
+- **Don't** show a computer-made "before" photo on the public site.
+- **Don't** use yellow or hexagons as graphics. They belong to the workshop photos.
+- **Don't** put a claim, price, warranty or review on the site without proof from the owner.
+- **Don't** use the logo of a car maker without permission. Write the name.

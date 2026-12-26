@@ -1,5 +1,7 @@
 # OtoGOAT website
 
+Read `DESIGN.md` before you change a page. Use the tokens and components in `assets/css`. If a change does not agree with `DESIGN.md`, update it in the same change.
+
 ## 100x in cloud sessions
 
 The 100x skills are in `.claude/skills`. They need the `100x` command, which `.claude/hooks/install-100x.sh` installs when a cloud session starts. Startup hooks do not run in Claude project threads. In a cloud session, if the `100x` command is missing, run `.claude/hooks/install-100x.sh` once before using any `/100x` command. If the script fails, say so and do not install 100x another way.

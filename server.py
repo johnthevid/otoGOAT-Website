@@ -17,6 +17,10 @@ DATA = Path(os.getenv("OTOGOAT_DATA_DIR") or Path.home() / "AppData/Local/OtoGOA
 BRANCHES = ("New Manila", "Ortigas Extension", "Novaliches", "Not sure yet")
 STATUSES = ("New", "Contacted", "Quoted", "Closed")
 CARS = {'porsche', 'green-suv', 'blue-crossover', 'olive-sedan', 'tesla-red', 'motorcycle', 'mustang', 'green-mustang'}
+# Design system files: only these folders and file types are public.
+STATIC = {".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2"}
+DESIGN = {f"/assets/{folder}/{file.name}" for folder in ("css", "fonts", "brand")
+          for file in (ROOT / "assets" / folder).glob("*") if file.suffix in STATIC}
 PORT = int(os.getenv("OTOGOAT_PORT", "8000"))
 
 
@@ -92,16 +96,16 @@ class Handler(BaseHTTPRequestHandler):
                 bookings = [dict(r) for r in db.execute("SELECT * FROM bookings ORDER BY day,time,branch")]
                 rows = [dict(r) for r in db.execute("SELECT * FROM inquiries ORDER BY id DESC")]
             return self.reply(200, dict(bookings=bookings, counts=counts, inquiries=rows, statuses=STATUSES, branches=BRANCHES))
-        media = {f"/assets/{slug}.webp" for slug in CARS | {"logo", "hero-poster", "new-manila"}}
+        media = {f"/assets/{slug}.webp" for slug in CARS | {"logo", "hero-poster", "lamborghini-poster", "new-manila"}}
         media.update(("/assets/hero.mp4", "/assets/lamborghini.mp4"))
         if path == "/api/media":
             return self.reply(200, sorted(p for p in media if (ROOT / p[1:]).is_file()))
-        files = {"/": "index.html", "/index.html": "index.html", "/staff": "staff.html", "/site.js": "site.js"}
-        name = files.get(path, path[1:] if path in media else "")
+        files = {"/": "index.html", "/index.html": "index.html", "/staff": "staff.html", "/brand": "brand.html", "/site.js": "site.js"}
+        name = files.get(path, path[1:] if path in media or path in DESIGN else "")
         file = ROOT / name
         if not name or not file.is_file():
             return self.reply(404, {})
-        self.reply(200, file.read_bytes(), mimetypes.guess_type(name)[0] or "application/octet-stream")
+        self.reply(200, file.read_bytes(), STATIC.get(file.suffix) or mimetypes.guess_type(name)[0] or "application/octet-stream")
 
     def do_POST(self):
         if not self.valid_host():
