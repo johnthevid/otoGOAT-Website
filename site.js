@@ -16,7 +16,7 @@ const post = async (path, data) => {
 const track = kind => post('events', {kind}).catch(() => {});
 track('view');
 document.addEventListener('click', event => {
-  if (event.target.closest('a.cta, .garage-inquiry, #useRecommendation')) track('cta');
+  if (event.target.closest('a.btn:not(.skip-link), .card .link, #quote .link, #useRecommendation')) track('cta');
 });
 $('quoteForm').onsubmit = async event => {
   event.preventDefault();
@@ -24,6 +24,8 @@ $('quoteForm').onsubmit = async event => {
   const button = form.querySelector('button');
   if (button.disabled) return;
   button.disabled = true;
+  button.setAttribute('aria-busy','true');
+  $('quoteResult').classList.remove('message--error');
   try {
     const booking = $('requestType').value === 'booking';
     const {reference} = await post(booking ? 'bookings' : 'inquiries', {
@@ -50,13 +52,14 @@ $('quoteForm').onsubmit = async event => {
     }
     await syncBooking();
   } catch (error) {
+    $('quoteResult').classList.add('message--error');
     if (error.status === 409) {
       $('quoteResult').textContent = 'That time was just reserved. Please choose another.';
       await syncBooking();
       return;
     }
     $('quoteResult').textContent = 'Your inquiry could not be confirmed. Please check your details and connection.';
-  } finally { button.disabled = false; }
+  } finally { button.disabled = false; button.removeAttribute('aria-busy'); }
 };
 let availabilityRequest = 0;
 async function syncBooking() {
@@ -65,13 +68,14 @@ async function syncBooking() {
   const fields = $('bookingFields');
   const button = $('quoteForm').querySelector('button[type=submit]');
   fields.hidden = fields.disabled = !booking;
-  button.textContent = booking ? 'Reserve assessment' : 'Send inquiry';
+  button.textContent = booking ? 'Book an assessment' : 'Get a quote';
   const undecided = Array.from($('quoteBranch').options).at(-1);
   undecided.disabled = booking;
   if (!booking) { $('inquirySent').hidden = true; return; }
   if (undecided.selected) $('quoteBranch').selectedIndex = 0;
   const times = $('bookingTime');
   times.replaceChildren(new Option('Select a time', ''));
+  $('bookingNotice').classList.remove('message--error');
   $('bookingNotice').textContent = 'Checking availability…';
   try {
     const query = new URLSearchParams({branch:$('quoteBranch').value, day:$('bookingDay').value});
@@ -83,7 +87,9 @@ async function syncBooking() {
     result.slots.forEach(time => times.add(new Option(time,time)));
     $('bookingNotice').textContent = result.slots.length ? '' : 'No times left for this date. Choose another date or branch.';
   } catch {
-    if (request === availabilityRequest) $('bookingNotice').textContent = 'Cannot load times. Check the date or choose another branch.';
+    if (request !== availabilityRequest) return;
+    $('bookingNotice').classList.add('message--error');
+    $('bookingNotice').textContent = 'Cannot load times. Check the date or choose another branch.';
   }
 }
 for (const id of ['requestType','quoteBranch','bookingDay']) $(id).addEventListener('change', syncBooking);
@@ -99,7 +105,7 @@ async function loadMedia() {
     cars.forEach(([name,slug], i) => {
       const button = document.createElement('button');
       const toy = document.createElement('span');
-      toy.className = 'toy-icon';
+      toy.className = 'garage-icon';
       toy.dataset.vehicle = slug;
       toy.setAttribute('aria-hidden', 'true');
       button.setAttribute('aria-label', name);
@@ -168,7 +174,7 @@ if (page === 'home') {
   }
   document.querySelector('.logo-link').href = '#home';
 }
-for (const link of $('nav').querySelectorAll('a:not(.cta)')) {
+for (const link of $('nav').querySelectorAll('a:not(.btn)')) {
   if (new URL(link.href).searchParams.get('page') === page) link.setAttribute('aria-current','page');
 }
 if (['home','garage','about'].includes(page)) loadMedia().catch(() => {});
@@ -183,7 +189,7 @@ function updateSteps() {
       if (target < step) { step = target; render(); }
     };
   }
-  $('continue').textContent = step === 2 ? 'See my plan' : 'Next';
+  $('continue').textContent = step === 2 ? 'Get an estimate' : 'Next';
 }
 updateSteps();
 

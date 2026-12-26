@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a8 8 0 0 0-8 8c0 5.700 8 13 8 13s8-7.300 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" stroke-linecap="round" d="M12 3 2.500 7.500 12 12l9.500-4.500L12 3zM2.500 12 12 16.500 21.500 12M2.500 16.500 12 21l9.500-4.500"/></symbol>
+<symbol id="window" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" stroke-linecap="round" d="M2 19 7 5h15v14H2zM4.500 12H22M13.500 5v14"/></symbol>
+<symbol id="shine" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.750" stroke-linejoin="round" d="M12 2c.8 6 4 9.200 10 10-6 .8-9.200 4-10 10-.8-6-4-9.200-10-10 6-.8 9.200-4 10-10z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.250" d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="grip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.250" stroke-linecap="round" stroke-linejoin="round" d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.250" stroke-linecap="round" stroke-linejoin="round" d="m4 12.500 5.500 5.500L20 7"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 1.500 21h21L12 3zM12 10v5M12 18v.2"/></symbol>
+</svg>

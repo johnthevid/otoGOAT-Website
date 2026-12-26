@@ -1,0 +1,149 @@
+/* OtoGOAT base styles and components. Load after tokens.css. See /brand for each one in use. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-page);color:var(--color-text);font:500 var(--text-body)/1.5 var(--font-body)}
+::selection{background:var(--color-red);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+img,video{max-width:100%}
+h1,h2,h3,p{margin:0 0 18px}
+h2,.headline{font:italic 900 var(--text-headline)/.91 var(--font-display);letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance;margin-bottom:26px}
+h3{font-size:var(--text-title);font-weight:800;line-height:1.3}
+em{color:var(--color-red);font-style:inherit}
+.brand-name{text-transform:none} /* The name is always OtoGOAT, also in a headline. */
+p{color:var(--color-text-muted);max-width:65ch}
+[hidden]{display:none!important}
+:focus-visible{outline:var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+.btn.skip-link{margin:0;position:fixed;top:8px;left:8px;z-index:100}
+.btn.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Button: the race cut. The slant is on ::before, so the text stays upright. */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:var(--control-height);margin-inline:var(--slant-overhang);padding:12px 26px;border:0;background:none;color:#fff;font-weight:800;line-height:1.3;text-align:center;cursor:pointer;transition:transform var(--time-fast) var(--ease-out)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-red);border-radius:var(--radius-sm);transform:skewX(var(--slant));transition:background var(--time-fast)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::before,.btn:active::before{background:var(--color-red-press)}
+.btn:active{transform:none}
+.btn:focus-visible{outline-offset:6px}
+.btn--secondary::before{background:#08080866;border:1.5px solid #fff}
+.btn--secondary:hover::before,.btn--secondary:active::before{background:#252525}
+.btn--block{display:flex;width:calc(100% - 2*var(--slant-overhang))}
+.btn:disabled{color:var(--color-text-muted);cursor:not-allowed;transform:none}
+.btn:disabled::before{background:var(--color-control);border:1.5px solid var(--color-line-control)}
+.btn[aria-busy=true]{cursor:progress;color:#fff}
+.btn[aria-busy=true]::after{content:"";width:14px;height:14px;border:2px solid #777;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.btn[aria-busy=true]::after{animation:none}}
+
+/* Text link: a small action in a card, or next to a button. */
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+.link--red{color:var(--color-red-text)}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+
+.icon{width:1.5em;height:1.5em;flex:none;display:block}
+.icon--red{color:var(--color-red)}
+
+.panel{padding:var(--space-5);background:var(--color-panel);border:1px solid var(--color-line);border-radius:var(--radius-lg)}
+
+/* Service card */
+.card{display:flex;flex-direction:column;align-items:flex-start;padding:18px}
+.card h3{font-size:var(--text-card);margin-bottom:14px}
+.card p{margin-bottom:12px}
+.card .link{margin-top:auto;font-size:var(--text-small)}
+
+/* Fields */
+.field{display:block;margin:14px 0}
+.input,.field :is(input,select){display:block;width:100%;min-height:var(--control-height);margin-top:6px;padding:11px 12px;color:#fff;background:var(--color-control);border:1px solid var(--color-line-control);border-radius:var(--radius-sm);accent-color:var(--color-red)}
+:is(.input,.field input,.field select):hover:not(:disabled){border-color:#fff}
+:is(.input,.field input,.field select):focus-visible{outline-offset:2px}
+:is(.input,.field input,.field select):disabled{color:#aaa;border-color:#444;cursor:not-allowed}
+:is(.input,.field input):user-invalid{border-color:var(--color-red-text)}
+.field ::placeholder{color:#a3a3a3;opacity:1}
+fieldset{margin:20px 0;padding:4px 16px;border:1px solid var(--color-line);border-radius:var(--radius-md);min-width:0}
+legend{padding:0 8px;margin-left:-8px;font-weight:700}
+
+/* Option: a large checkbox row */
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.option{display:flex;align-items:center;gap:12px;min-height:64px;padding:16px 18px;background:var(--color-control);border:1px solid var(--color-line-control);border-radius:var(--radius-md);cursor:pointer}
+.option:hover{border-color:#fff}
+.option:has(:checked){background:var(--color-selected);border-color:var(--color-red-text)}
+.option:has(:focus-visible){outline:var(--focus);outline-offset:3px}
+.option input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--color-red);outline:0}
+
+/* Steps */
+.steps{display:flex;align-items:flex-start;margin:0 0 26px}
+.steps button{position:relative;flex:1;display:grid;justify-items:center;gap:7px;min-height:var(--control-height);padding:0;border:0;background:none;color:#fff;font-size:var(--text-caption);font-weight:800;cursor:pointer}
+.steps button+button::before{content:"";position:absolute;top:16px;left:calc(-50% + 21px);right:calc(50% + 21px);height:2px;background:#555}
+.steps b{display:grid;place-items:center;width:34px;height:34px;background:var(--color-control);border:1px solid var(--color-line-control);border-radius:50%}
+.steps [aria-current=step] b{background:var(--color-red);border-color:var(--color-red-text)}
+.steps button:disabled{color:#aaa;cursor:default}
+
+/* Messages. A message has an icon or words, not only a color. */
+.message{margin:14px 0;font-size:var(--text-small);color:var(--color-text-muted)}
+.message:empty{display:none}
+.message--error{display:flex;align-items:center;gap:8px;color:var(--color-red-text);font-weight:700}
+.message--error::before{content:"";flex:none;width:18px;height:18px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 1.500 21h21L12 3zM12 10v5M12 18v.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.notice{font-size:var(--text-caption);color:var(--color-text-muted)}
+.confirm{margin:18px 0;padding:18px 20px;color:#fff;background:var(--color-panel);border:1px solid var(--color-line-control);border-radius:var(--radius-lg)}
+
+/* Segmented control */
+.segmented{display:inline-flex}
+.segmented button{min-height:44px;padding:10px 16px;color:#fff;background:transparent;border:1px solid var(--color-line-control);font-size:var(--text-small);font-weight:800;cursor:pointer;transition:background var(--time-fast)}
+.segmented button:hover{background:#292929}
+.segmented button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.segmented button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.segmented button+button{border-left:0}
+.segmented button:focus-visible{position:relative;z-index:1;outline-offset:2px}
+
+/* Thumbnail picker */
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumbs button{min-width:0;padding:4px;background:var(--color-control);border:2px solid transparent;border-radius:var(--radius-md);cursor:pointer;transition:border-color var(--time-fast)}
+.thumbs button:hover{border-color:var(--color-line-control)}
+.thumbs button[aria-pressed=true]{background:var(--color-selected);border-color:var(--color-red)}
+.garage-icon{display:block;width:100%;aspect-ratio:224/160;background:url(/assets/brand/garage-icons.webp) no-repeat;background-size:400% 200%}
+.garage-icon[data-vehicle="porsche"]{background-position:0% 0%}
+.garage-icon[data-vehicle="blue-crossover"]{background-position:33.3333% 0%}
+.garage-icon[data-vehicle="green-mustang"]{background-position:66.6667% 0%}
+.garage-icon[data-vehicle="tesla-red"]{background-position:100% 0%}
+.garage-icon[data-vehicle="olive-sedan"]{background-position:0% 100%}
+.garage-icon[data-vehicle="mustang"]{background-position:33.3333% 100%}
+.garage-icon[data-vehicle="green-suv"]{background-position:66.6667% 100%}
+.garage-icon[data-vehicle="motorcycle"]{background-position:100% 100%}
+
+/* Finish comparison. Set --split from the range input. */
+.compare{--split:50%;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius-md)}
+.compare img{display:block;width:100%;height:auto}
+.compare-before,.compare-divider,.compare input{position:absolute;inset:0}
+.compare-before{clip-path:inset(0 calc(100% - var(--split)) 0 0);filter:saturate(.46) contrast(.65) brightness(1.12)}
+.compare-divider{inset:0 auto 0 var(--split);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.compare-divider b{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:40px;height:40px;color:#171717;background:#fff;border-radius:50%;box-shadow:0 2px 9px #0006;transform:translate(-50%,-50%)}
+.compare input{width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #fff;outline-offset:4px}
+.tag{position:absolute;top:12px;left:12px;padding:4px 9px;color:#fff;background:#080808df;border-radius:var(--radius-sm);font-size:var(--text-caption);font-weight:700}
+.tag--end{left:auto;right:12px}
+figure{margin:0}
+figcaption{margin-top:10px;color:var(--color-text-muted);font-size:var(--text-small);line-height:1.4}
+
+/* Disclosure */
+.disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;font-size:1.25rem;font-weight:700}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:transform var(--time-base) var(--ease-out)}
+.disclosure[open] summary::after{transform:rotate(45deg)}
+.price-lines p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:14px 0;padding-bottom:8px;border-bottom:1px solid var(--color-line)}
+.price-lines p:last-child{margin-bottom:0;padding-bottom:0;border:0}
+.price-lines b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-total{margin:18px 0;color:#fff;font-size:1.45rem;font-weight:800}
+
+/* Dialog */
+.dialog{width:min(90vw,540px);padding:30px;color:#fff;background:var(--color-panel);border:1px solid var(--color-line-control);border-radius:var(--radius-lg)}
+.dialog::backdrop{background:#000b}
+@media(prefers-reduced-motion:no-preference){.dialog[open],.confirm:not([hidden]){animation:confirm-in var(--time-base) var(--ease-out)}@keyframes confirm-in{from{opacity:0;transform:translateY(7px)}}}
+
+/* Ember line: under the main headline only */
+.ember{display:block;height:3px;background:linear-gradient(90deg,#ff1029 0%,#fff4c8 15%,#ff5328 24%,#dc001d 44%,transparent 65%) 0% center/170% 100%;filter:drop-shadow(0 0 4px #f30d21)}
+@media(prefers-reduced-motion:no-preference){.ember{animation:ember 2.9s ease-in-out infinite alternate}@keyframes ember{0%{background-position:5% center;filter:drop-shadow(0 0 3px #f30d21)}60%{filter:drop-shadow(0 0 7px #ff2621)}100%{background-position:42% center;filter:drop-shadow(0 0 4px #ff481b)}}}
+
+@media(max-width:760px){.options{grid-template-columns:1fr}}

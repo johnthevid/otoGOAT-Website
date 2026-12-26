@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT brand and design system</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/components.css">
+<style>
+/* Layout of this guide only. Every sample uses the real components. */
+.top{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--space-6);padding:14px var(--gutter);background:var(--color-black);border-bottom:1px solid var(--color-line);overflow-x:auto}
+.top img{width:130px;height:auto;flex:none}
+.top>a{display:flex;align-items:center;flex:none;min-height:44px}.top nav{flex:none;display:flex;gap:22px;font-size:var(--text-small);font-weight:700}
+.top nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap}.top nav a:hover{color:var(--color-red-text)}
+.cover{padding:var(--space-8) var(--gutter);background:linear-gradient(90deg,#000 20%,#000a 55%,#0000),url(/assets/hero-poster.webp) 70% center/cover}
+.cover h1{margin:0;line-height:0}.cover h1 img{width:min(82vw,560px);height:auto}.cover .ember{width:min(50vw,260px);margin:22px 0}.cover p{max-width:46ch;margin:0;color:#fff;font-size:18px}
+main>section{padding:var(--space-8) var(--gutter);border-top:1px solid var(--color-line);scroll-margin-top:72px}
+main h3{margin:var(--space-7) 0 var(--space-4)}main h2+h3{margin-top:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+.stage{display:grid;place-items:center;min-height:190px;padding:var(--space-6);border-radius:var(--radius-lg);background:#000;border:1px solid var(--color-line)}
+.stage--light{background:#fff}.stage--photo{background:url(/assets/hero-poster.webp) 0% 40%/auto 200%}
+.stage img{height:auto}
+.logos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4)}
+.logos figure{grid-column:span 6}.logos figure.third{grid-column:span 3}
+.swatches{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;border-radius:var(--radius-lg);overflow:hidden}
+.swatches>div{grid-column:span 3;min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--text-small);line-height:1.45;box-shadow:inset 0 0 0 1px var(--color-line)}
+.swatches .big{grid-column:span 6;min-height:220px}.swatches b{font-size:17px}.swatches code{font:inherit;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 16px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-line)}th{font-weight:800}td{color:var(--color-text-muted)}td:first-child{color:#fff}
+.scroll{overflow-x:auto}.scroll table{min-width:560px}
+.specimen{display:grid;grid-template-columns:170px minmax(0,1fr);gap:var(--space-5);align-items:baseline;padding:20px 0;border-bottom:1px solid var(--color-line)}
+.specimen small{color:var(--color-text-muted);font-size:var(--text-caption)}.specimen>:last-child{margin:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-5)}
+.photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-4)}.photos img{display:block;width:100%;height:320px;object-fit:cover;border-radius:var(--radius-md)}
+.rules{margin:0;padding:0;list-style:none;color:var(--color-text-muted)}.rules li{display:flex;gap:12px;padding:10px 0;max-width:65ch}.rules .icon{margin-top:2px;width:20px;height:20px;color:#fff}
+.space{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--space-5);font-size:var(--text-caption);color:var(--color-text-muted)}.space i{display:block;margin-bottom:8px;background:var(--color-red)}
+@media(max-width:760px){.cover{background:linear-gradient(#000b,#000b),url(/assets/hero-poster.webp) 70% center/cover}.top{position:static;flex-wrap:wrap;gap:0;padding-block:8px}.top nav{flex:0 0 100%;flex-wrap:wrap;gap:0 20px}.two,.photos{grid-template-columns:minmax(0,1fr)}.photos img{height:240px}.logos figure,.logos figure.third{grid-column:1/-1}.swatches>div,.swatches .big{grid-column:span 6;min-height:130px}.specimen{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style></head><body>
+<header class="top"><a href="/" aria-label="OtoGOAT website"><img src="/assets/brand/logo.svg" width="1348" height="242" alt=""></a><nav aria-label="Guide"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#shape">Shape and space</a><a href="#components">Components</a><a href="#photo">Photos</a><a href="#voice">Voice</a></nav></header>
+<main>
+<div class="cover"><h1><img src="/assets/brand/headline.svg" width="617" height="206" alt="Zero to Greatest of All Time"></h1><span class="ember" aria-hidden="true"></span><p>The OtoGOAT brand and design system. The samples on this page are the live components of the website.</p></div>
+
+<section id="logo"><h2>The arrow goes <em>forward.</em></h2><p>The arrow starts in the first O, makes the bar of the t, and points to GOAT. It tells the full story: from zero to greatest.</p>
+<div class="logos">
+<figure><div class="stage"><img src="/assets/brand/logo-tagline.svg" width="360" alt="OtoGOAT logo with tagline"></div><figcaption>Logo with tagline. Minimum width: 200px. Best at 260px or more. <a class="link" href="/assets/brand/logo-tagline.svg">logo-tagline.svg</a></figcaption></figure>
+<figure><div class="stage"><img src="/assets/brand/logo.svg" width="360" alt="OtoGOAT logo"></div><figcaption>Logo. Use it below 200px. Minimum width: 120px. <a class="link" href="/assets/brand/logo.svg">logo.svg</a></figcaption></figure>
+<figure class="third"><div class="stage stage--light"><img src="/assets/brand/logo-on-light.svg" width="210" alt="OtoGOAT logo with black letters"></div><figcaption>For light surfaces, invoices and print. <a class="link" href="/assets/brand/logo-on-light.svg">logo-on-light.svg</a></figcaption></figure>
+<figure class="third"><div class="stage stage--photo" role="img" aria-label="Logo on the dark wall of the workshop"><img src="/assets/brand/logo.svg" width="210" alt=""></div><figcaption>On a photo, put the logo on a dark, quiet area.</figcaption></figure>
+<figure class="third"><div class="stage" style="background:var(--color-control)"><img src="/assets/brand/app-icon.svg" width="112" alt="OtoGOAT icon" style="border-radius:22px"></div><figcaption>Icon for social profiles. New: needs approval. <a class="link" href="/assets/brand/app-icon.svg">app-icon.svg</a></figcaption></figure>
+<figure class="third"><div class="stage" style="background:var(--color-control)"><span class="row"><img src="/assets/brand/favicon.svg" width="64" alt="Red arrow icon"><img src="/assets/brand/favicon.svg" width="32" alt=""><img src="/assets/brand/favicon.svg" width="16" alt=""></span></div><figcaption>Browser tab. The arrow alone stays clear at 16px. New: needs approval. <a class="link" href="/assets/brand/favicon.svg">favicon.svg</a></figcaption></figure>
+</div>
+<h3>Rules</h3><ul class="rules">
+<li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Keep clear space on all sides. The space is the height of the small "o".</li>
+<li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Keep the letters upright. Do not slant the logo, change its colors or add a glow.</li>
+<li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>In text, write OtoGOAT. Do not write OTOGOAT or Otogoat.</li></ul></section>
+
+<section id="color"><h2>Black bay, <em>one red.</em></h2><p>The page is a dark workshop. Red shows the next action and the last word of a headline. The paint of the cars supplies all other color.</p>
+<div class="swatches">
+<div class="big" style="background:var(--color-red)"><b>Race red</b><code>#E50920</code>Action buttons and headline endings. White text on it: 4.78 to 1.</div>
+<div style="background:var(--color-red-press)"><b>Pressed red</b><code>#C7081B</code>Hover and press.</div>
+<div style="background:var(--color-red-text);color:#080808"><b>Red for text</b><code>#FF5360</code>Small red text on dark.</div>
+<div style="background:var(--color-black)"><b>Masthead</b><code>#000000</code></div>
+<div style="background:var(--color-page)"><b>Page</b><code>#080808</code></div>
+<div style="background:var(--color-panel)"><b>Panel</b><code>#141414</code></div>
+<div style="background:var(--color-control)"><b>Control</b><code>#1C1C1C</code></div>
+<div style="background:var(--color-selected)"><b>Selected</b><code>#34181B</code></div>
+<div style="background:var(--color-line-control);color:#000"><b>Control edge</b><code>#777777</code></div>
+<div style="background:var(--color-text-muted);color:#080808"><b>Second text</b><code>#C4C4C4</code></div>
+<div style="background:#fff;color:#080808"><b>Text</b><code>#FFFFFF</code></div>
+</div><p class="message">Do not use race red for text smaller than 24px on black. Its contrast is 4.19 to 1, and small text needs 4.5 to 1. The logo has its own red, #ED3237. Keep it in the logo only.</p></section>
+
+<section id="type"><h2>Loud headline, <em>plain facts.</em></h2>
+<div class="specimen"><small>Headline<br>Barlow Condensed 900 italic<br>38 to 76px</small><p class="headline" style="color:#fff">Greatness is in <em>the details.</em></p></div>
+<div class="specimen"><small>Title<br>Manrope 800, 24px</small><p style="color:#fff;font-size:var(--text-title);font-weight:800;line-height:1.3">What would you like to improve?</p></div>
+<div class="specimen"><small>Card title<br>Manrope 800, 20px</small><p style="color:#fff;font-size:var(--text-card);font-weight:800;line-height:1.3">Paint Protection Film</p></div>
+<div class="specimen"><small>Body<br>Manrope 500, 16px</small><p>Find services suited to your vehicle, driving habits and priorities.</p></div>
+<div class="specimen"><small>Small<br>Manrope 500, 14px</small><p style="font-size:var(--text-small)">Drag to compare a simulated dull finish with the original photo.</p></div>
+<div class="specimen"><small>Price<br>Manrope 800, equal-width digits</small><p class="price-total">Estimated total: ₱31,300</p></div>
+<p class="message">The wide "Zero to Greatest of All Time" lettering is artwork. Use it once, on the home page or a cover. Do not set other words in that style.</p></section>
+
+<section id="shape"><h2>The race <em>cut.</em></h2><p>Action buttons slant 17 degrees. Cards, forms and photos stay square, so the slant always means "go".</p>
+<div class="two"><div><h3>Corners</h3><div class="scroll"><table><tr><th>4px</th><td>Buttons, inputs, tags</td></tr><tr><th>6px</th><td>Photos, options, thumbnails</td></tr><tr><th>8px</th><td>Panels and dialogs</td></tr></table></div></div>
+<div><h3>Motion</h3><div class="scroll"><table><tr><th>180ms</th><td>Hover and press</td></tr><tr><th>280ms</th><td>Open, close, confirm</td></tr><tr><th>720ms</th><td>The intro arrow only, left to right</td></tr></table></div></div></div>
+<h3>Space</h3><div class="space"><span><i style="width:4px;height:4px"></i>4</span><span><i style="width:8px;height:8px"></i>8</span><span><i style="width:12px;height:12px"></i>12</span><span><i style="width:16px;height:16px"></i>16</span><span><i style="width:24px;height:24px"></i>24</span><span><i style="width:32px;height:32px"></i>32</span><span><i style="width:48px;height:48px"></i>48</span><span><i style="width:72px;height:72px"></i>72</span></div></section>
+
+<section id="components"><h2>Built from <em>real parts.</em></h2>
+<h3>Buttons and links</h3><div class="row"><button class="btn" type="button">Book an assessment</button><button class="btn btn--secondary" type="button">See featured builds</button><button class="btn" type="button" aria-busy="true">Searching</button><button class="btn" type="button" disabled>Get a quote</button><a class="link" href="#components">Directions in Maps</a><a class="link link--red" href="#components">Choose this service</a></div>
+<p class="message">The three customer actions are Get an estimate, Get a quote and Book an assessment. Use one red button for each section. The height is 48px. A text link has a 44px touch area.</p>
+<div class="two"><div><h3>Form</h3><form class="panel" onsubmit="return false"><label class="field">Vehicle<input placeholder="Make and model"></label><label class="field">Preferred branch<select><option>New Manila</option><option>Ortigas Extension</option><option>Novaliches</option></select></label><label class="field">Model<select disabled><option>Choose a model</option></select></label><p class="message message--error">Choose a brand and model.</p><div class="confirm"><strong>Inquiry sent.</strong> Choose a date and time below to reserve your assessment.</div></form></div>
+<div><h3>Planner</h3><div class="panel"><div class="steps"><button type="button"><b>1</b><span>Your goals</span></button><button type="button" aria-current="step"><b>2</b><span>Your car</span></button><button type="button" disabled><b>3</b><span>Your plan</span></button></div><div class="options"><label class="option"><input type="checkbox" checked>Protect my paint</label><label class="option"><input type="checkbox">Keep my car cooler</label></div><details class="panel disclosure" open><summary>Estimated service costs</summary><div class="price-lines"><p>Paint Protection Film<b>₱31,300</b></p><p>Restoration assessment<b>Assessment needed</b></p></div></details></div></div></div>
+<div class="two"><div><h3>Finish comparison</h3><figure><div class="compare" id="sample"><img src="/assets/tesla-red.webp" alt="Red Tesla in the workshop"><div class="compare-before" aria-hidden="true"><img src="/assets/tesla-red.webp" alt=""></div><span class="tag">Before</span><span class="tag tag--end">After</span><span class="compare-divider" aria-hidden="true"><b><svg class="icon"><use href="/assets/brand/icons.svg#grip"/></svg></b></span><input type="range" min="0" max="100" value="50" aria-label="Compare finishes" oninput="this.parentNode.style.setProperty('--split',this.value+'%')"></div><figcaption>Simulated sample. On the public site, use two real photos of the same car.</figcaption></figure></div>
+<div><h3>Service card</h3><article class="panel card"><h3 style="margin-top:0">Ceramic Tint</h3><p>Window film options for heat rejection and UV protection.</p><a class="link link--red" href="#components">Choose this service</a></article>
+<h3>Vehicle picker</h3><div class="row" style="margin-bottom:12px"><div class="segmented"><button type="button">Previous</button><button type="button">Next</button></div></div><div class="thumbs"><button type="button" aria-pressed="true" aria-label="Porsche Cayenne"><span class="garage-icon" data-vehicle="porsche"></span></button><button type="button" aria-pressed="false" aria-label="Tesla Model Y"><span class="garage-icon" data-vehicle="blue-crossover"></span></button><button type="button" aria-pressed="false" aria-label="Green Ford Mustang"><span class="garage-icon" data-vehicle="green-mustang"></span></button><button type="button" aria-pressed="false" aria-label="Ducati Monster"><span class="garage-icon" data-vehicle="motorcycle"></span></button></div>
+<h3>Icons</h3><div class="row"><svg class="icon icon--red" role="img" aria-label="Branch"><use href="/assets/brand/icons.svg#pin"/></svg><svg class="icon icon--red" role="img" aria-label="Film"><use href="/assets/brand/icons.svg#layers"/></svg><svg class="icon icon--red" role="img" aria-label="Tint"><use href="/assets/brand/icons.svg#window"/></svg><svg class="icon icon--red" role="img" aria-label="Detailing"><use href="/assets/brand/icons.svg#shine"/></svg><svg class="icon" role="img" aria-label="Menu"><use href="/assets/brand/icons.svg#menu"/></svg><svg class="icon" role="img" aria-label="Compare"><use href="/assets/brand/icons.svg#grip"/></svg><svg class="icon" role="img" aria-label="Done"><use href="/assets/brand/icons.svg#check"/></svg><svg class="icon" role="img" aria-label="Warning"><use href="/assets/brand/icons.svg#alert"/></svg></div></div></div></section>
+
+<section id="photo"><h2>The reflection <em>is the proof.</em></h2><div class="photos"><img src="/assets/porsche.webp" alt="White Porsche with sharp hexagon light reflections"><img src="/assets/green-mustang.webp" alt="Green Mustang in the workshop"><img src="/assets/motorcycle.webp" alt="Red Ducati in the workshop"></div>
+<ul class="rules" style="margin-top:20px"><li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Show sharp light lines in clean paint.</li><li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Put the camera low and near the car. Use the real, dark workshop.</li><li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Let the paint be the only strong color. Hide the plate number.</li><li><svg class="icon" aria-hidden="true"><use href="/assets/brand/icons.svg#check"/></svg>Show hands at work: film, squeegee, wash.</li></ul></section>
+
+<section id="voice"><h2>Say it <em>straight.</em></h2><p>Confident, precise, energetic, helpful. The headline can be big. The words below it state facts.</p><div class="scroll"><table><tr><th>Write</th><th>Do not write</th><th>Reason</th></tr>
+<tr><td>A clear film that helps protect your paint from stone chips and light scratches.</td><td>The ultimate armor for your ride.</td><td>Say what it does. "Helps protect" is not a promise of total protection.</td></tr>
+<tr><td>Adds gloss and makes washing easier.</td><td>A glossy finish and easier routine maintenance.</td><td>Short verbs.</td></tr>
+<tr><td>We could not send your request. Check your connection and try again.</td><td>Your inquiry could not be confirmed.</td><td>Say the problem and the next step.</td></tr>
+<tr><td>Book an assessment</td><td>Plan my visit</td><td>Use one name for one action.</td></tr></table></div></section>
+</main></body></html>
