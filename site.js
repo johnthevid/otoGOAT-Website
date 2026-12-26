@@ -68,7 +68,7 @@ async function syncBooking() {
   const fields = $('bookingFields');
   const button = $('quoteForm').querySelector('button[type=submit]');
   fields.hidden = fields.disabled = !booking;
-  button.textContent = booking ? 'Reserve assessment' : 'Send inquiry';
+  button.textContent = booking ? 'Book an assessment' : 'Get a quote';
   const undecided = Array.from($('quoteBranch').options).at(-1);
   undecided.disabled = booking;
   if (!booking) { $('inquirySent').hidden = true; return; }
@@ -189,7 +189,7 @@ function updateSteps() {
       if (target < step) { step = target; render(); }
     };
   }
-  $('continue').textContent = step === 2 ? 'See my plan' : 'Next';
+  $('continue').textContent = step === 2 ? 'Get an estimate' : 'Next';
 }
 updateSteps();
 

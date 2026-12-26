@@ -122,7 +122,15 @@ The headline can be big. The words below it state facts.
 | Film | Paint protection film (PPF) the first time, then PPF |
 | The company | OtoGOAT, also in a headline |
 
-The website does not obey all of these names yet. The new names and the service texts in the first table wait for the owner's approval.
+**The three actions.** Each customer button uses one of these names. The owner approved them on 2026-12-26.
+
+| Button | It opens |
+|---|---|
+| Get an estimate | The planner |
+| Get a quote | The quote form, or sends it |
+| Book an assessment | The form in booking mode, or sends it |
+
+Links that only move the customer, such as "Explore featured builds" and "Choose this service", keep their own names. The service texts in the first table wait for the owner's approval.
 
 ## Logo
 

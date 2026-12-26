@@ -74,9 +74,9 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 6. Branch addresses, hours, telephone numbers and storefront photos.
 7. The audience: enthusiasts only, or all car owners.
 
-## Recommended button names
+## Button names
 
-The site has about ten names for three actions. Recommended: **Get an estimate** (planner), **Get a quote** (form) and **Book an assessment** (booking). "Plan my visit", "Protect my ride" and "Start protecting my car" then go away. This change waits for approval.
+The site had about ten names for three actions. The owner approved three names: **Get an estimate** (planner), **Get a quote** (form) and **Book an assessment** (booking). "Plan my visit", "Protect my ride" and "Start protecting my car" are gone.
 
 ## Limits of this analysis
 
