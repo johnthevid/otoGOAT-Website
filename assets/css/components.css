@@ -15,8 +15,8 @@ p{color:var(--color-text-muted);max-width:65ch}
 [hidden]{display:none!important}
 :focus-visible{outline:var(--focus);outline-offset:4px}
 [tabindex="-1"]:focus{outline:0}
-.skip-link{position:fixed;top:8px;left:8px;z-index:100}
-.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}
+.btn.skip-link{margin:0;position:fixed;top:8px;left:8px;z-index:100}
+.btn.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Button: the race cut. The slant is on ::before, so the text stays upright. */
