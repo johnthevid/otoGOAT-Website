@@ -137,7 +137,7 @@ export function startContact() {
       const status = problem.status;
       fail(status === 409 ? 'That time was just reserved. Choose a different time.'
         : status === 400 ? 'We could not read a field. Check your details.'
-        : 'We could not confirm your request. Check your connection, then press the button again. It is safe: we keep only one request.');
+        : 'We could not confirm your request. Check your connection, then press the button again. It is safe: a new try replaces the first one.');
       if (status === 409) {
         if (phone.matches) { step = 2; history.replaceState({...history.state, step}, ''); const message = $('requestError').textContent; render(); fail(message); }
         $('time').value = '';
@@ -150,7 +150,11 @@ export function startContact() {
     if (way === 'book') {
       sessionStorage.setItem('booking', JSON.stringify(record));
       sessionStorage.removeItem('quoteRecommendation');
-      location.assign('/?page=booked');
+      const leave = () => location.assign('/?page=booked');
+      if (!history.state?.deep) return leave();
+      // Take the steps of the sheet out of the history first, so that Back does not stop at each one.
+      addEventListener('popstate', leave, {once: true});
+      history.go(-history.state.deep);
       return;
     }
     $('requestFields').hidden = $('requestGo').hidden = true;
