@@ -13,6 +13,7 @@ export function startBooked() {
     bookedSee: 'See you on ' + weekday(booking.day) + ' at ' + time + '.',
     bookedWeekday: weekday(booking.day), bookedDay: longDate(booking.day), bookedTime: time,
     bookedVehicle: booking.vehicle, bookedService: booking.service, bookedReference: booking.reference,
+    bookedContact: booking.contact, listContact: booking.contact,
     listWhen: longDate(booking.day) + ', ' + time, listDay: weekday(booking.day) + ', Manila time',
     listBranch: branch.name, listAddress: address,
     listVehicle: booking.vehicle, listService: booking.service + ' · ' + booking.reference
@@ -24,7 +25,10 @@ export function startBooked() {
   $('roadPhoto').src = '/assets/map/map-' + BRANCHES.indexOf(branch) + '-street.webp';
   $('roadLine').setAttribute('d', branch.road);
   const car = matchCar(booking.vehicle);
-  $('filmCar').src = $('filmGlint').src = '/assets/photos/studio-' + (car ? car.slug : 'tesla-red') + '.webp';
+  const slug = car ? car.slug : 'tesla-red';
+  $('filmCar').src = $('filmGlint').src = '/assets/photos/studio-' + slug + '.webp';
+  $('filmUnder').src = '/assets/photos/film-' + slug + '.webp';
+  $('filmExample').hidden = Boolean(car);
 
   const screen = $('bookedScreen');
   screen.hidden = false;

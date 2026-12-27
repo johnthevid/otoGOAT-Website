@@ -2,7 +2,7 @@
 // node verify/logic.mjs          all checks
 // node verify/logic.mjs prices   one check
 import assert from 'node:assert/strict';
-import {GOALS, CARS, BRANCHES, MODELS, SIZES, USES, BUDGETS, price, buildPlan, matchCar, branchNamed, directions,
+import {reachable, GOALS, CARS, BRANCHES, MODELS, SIZES, USES, BUDGETS, price, buildPlan, matchCar, branchNamed, directions,
   weekday, longDate, shortDate, dayNumber, addDays, mondayOf, clock, calendarLink} from '../assets/js/logic.js';
 
 const checks = {
@@ -88,6 +88,8 @@ const checks = {
       'Toyota Vios': null, 'Tesla Model S': null, 'Porsche 911': null, 'Ford Ranger': null, 'Ducati Panigale': null, 'Model 30': null, '': null};
     for (const [text, slug] of Object.entries(cars)) assert.equal(matchCar(text)?.slug ?? null, slug, text);
     assert.equal(new Set(CARS.map(car => car.slug)).size, 8);
+    const contacts = {'me@example.com': true, '0917 123 4567': true, '+63 (2) 8123-4567': true, '1234567': true, 'a': false, '': false, '123456': false, 'me@example': false, '@example.com': false, 'me@.': false, 'me at example.com': false};
+    for (const [text, good] of Object.entries(contacts)) assert.equal(reachable(text), good, text);
     return count + ' calendar links and ' + Object.keys(cars).length + ' vehicles';
   }
 };

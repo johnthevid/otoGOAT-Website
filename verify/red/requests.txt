@@ -1,36 +1,36 @@
 # made by 100x verify mutate
 # command: python3 verify/check.py requests
-# defect: server.py:237 edit: a short queue
+# defect: server.py:281 edit: a short queue
 # exit: 1
-# digest: f0d45f896b7801ac
-FAIL  requests. a planted defect made the check fail at server.py:237: edit: a short queue (exit 1)
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 201 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:21] "POST /api/bookings HTTP/1.1" 409 -
-Exception in thread Thread-17 (run):
-Exception in thread Thread-13 (run):
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
+# digest: ec13fd766d9fe39f
+FAIL  requests. a planted defect made the check fail at server.py:281: edit: a short queue (exit 1)
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 201 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:41] "POST /api/bookings HTTP/1.1" 409 -
+Exception in thread Exception in thread Thread-21 (run):
+Thread-10 (run):
+Exception in thread Thread-15 (run):
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
 Traceback (most recent call last):
 Traceback (most recent call last):
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
+Traceback (most recent call last):
   File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
     self.run()
     ~~~~~~~~^^
   File "/usr/local/lib/python3.13/threading.py", line 995, in run
     self._target(*self._args, **self._kwargs)
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<project>/verify/check.py", line 224, in run
+  File "<project>/verify/check.py", line 232, in run
     results[n] = call("/api/bookings", items[n])
                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<project>/verify/check.py", line 213, in call
+  File "<project>/verify/check.py", line 221, in call
     answer = link.getresponse()
   File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
     response.begin()
@@ -51,10 +51,27 @@ ConnectionResetError: [Errno 104] Connection reset by peer
   File "/usr/local/lib/python3.13/threading.py", line 995, in run
     self._target(*self._args, **self._kwargs)
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<project>/verify/check.py", line 224, in run
+  File "<project>/verify/check.py", line 232, in run
     results[n] = call("/api/bookings", items[n])
                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<project>/verify/check.py", line 213, in call
+  File "<project>/verify/check.py", line 221, in call
+    answer = link.getresponse()
+  File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/verify/check.py", line 232, in run
+    results[n] = call("/api/bookings", items[n])
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/verify/check.py", line 221, in call
     answer = link.getresponse()
   File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
     response.begin()
@@ -69,19 +86,27 @@ ConnectionResetError: [Errno 104] Connection reset by peer
     return self._sock.recv_into(b)
            ~~~~~~~~~~~~~~~~~~~~^^^
 ConnectionResetError: [Errno 104] Connection reset by peer
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
-127.0.0.1 - - [27/Dec/2026 05:42:22] "POST /api/bookings HTTP/1.1" 409 -
+  File "/usr/local/lib/python3.13/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
+127.0.0.1 - - [27/Dec/2026 06:01:42] "POST /api/bookings HTTP/1.1" 409 -
 Traceback (most recent call last):
-  File "<project>/verify/check.py", line 293, in <module>
+  File "<project>/verify/check.py", line 319, in <module>
     print("pass", name + ":", checks[name]())
                               ~~~~~~~~~~~~^^
-  File "<project>/verify/check.py", line 232, in check_requests
+  File "<project>/verify/check.py", line 240, in check_requests
     assert sorted(s for s, _ in results) == [201] + [409] * 19, "20 different customers did not give one booking"
            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "<project>/verify/check.py", line 232, in <genexpr>
+  File "<project>/verify/check.py", line 240, in <genexpr>
     assert sorted(s for s, _ in results) == [201] + [409] * 19, "20 different customers did not give one booking"
                         ^^^^
 TypeError: cannot unpack non-iterable NoneType object

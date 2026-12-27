@@ -51,11 +51,12 @@ Date: 2026-12-26, updated 2026-12-27 for the new website. Examined version: comm
 | Fault | Now |
 |---|---|
 | A change during the send gave a confirmation of the wrong booking | The confirmation shows the record that the server saved |
-| After a lost connection, the customer saw "just reserved" for their own slot | Each request has a key. A second try gives the same booking |
+| After a lost connection, the customer saw "just reserved" for their own slot | Each request has a key. A second try, also with a changed field, keeps one booking |
 | After the Back button, the booking fields stayed hidden | The page address has the state, and the fields agree with it |
 | After 16:00 the first date had no times | The form starts at the first day with a free time |
 | After an inquiry, the form changed to a booking form without a clear step | The customer sees "We have your request", then can press Book an assessment |
 | Only the home page had a main heading | Each view has one main heading |
+| The server accepted any text as a contact | It accepts only an email address or a telephone number, and the confirmation shows it |
 | The planner had no "Other" brand | "Other" accepts all vehicles |
 
 ### Content that must not go public

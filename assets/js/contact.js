@@ -1,6 +1,6 @@
 // One form with two uses: a quote and a booking. On a phone it is a sheet with three steps.
-import {clock, weekday, shortDate} from './logic.js';
-import {$, all, phone, press, post} from './dom.js';
+import {reachable, clock, weekday, shortDate} from './logic.js';
+import {$, all, phone, press, make, post} from './dom.js';
 
 const STEPS = {
   quote: {title: 'Get a quote', ask: ['Which vehicle do you have?', 'What do you need?', 'Where can we reply?']},
@@ -16,7 +16,6 @@ export function startContact() {
   let step = 1;
   let plan = '';
   let opener = null;
-  let last = {data: '', key: ''};  // the same data keeps the same key, so a second try cannot book twice
 
   const branch = () => form.elements.branch.value;
   const single = $('service').options.length;
@@ -38,6 +37,14 @@ export function startContact() {
     $('requestError').textContent = message;
     $('requestError').hidden = !message;
     field?.focus();
+  }
+
+  // One key for each quote or booking, until the server says that it is saved. A second try has the same key,
+  // also after a reload or a changed field, so the server keeps one record.
+  function requestKey() {
+    const name = 'request-' + way;
+    if (!sessionStorage.getItem(name)) sessionStorage.setItem(name, crypto.randomUUID());
+    return sessionStorage.getItem(name);
   }
 
   function render() {
@@ -75,6 +82,10 @@ export function startContact() {
       fail(message, field);
       return false;
     }
+    if ((!phone.matches || step === 3) && !reachable($('contact').value)) {
+      fail('Type a full email address or phone number.', $('contact'));
+      return false;
+    }
     return true;
   }
 
@@ -88,7 +99,7 @@ export function startContact() {
     note.textContent = 'We are loading the times…';
     try {
       const response = await fetch('/api/availability?' + new URLSearchParams({branch: branch(), day: $('day').value}));
-      if (!response.ok) throw new Error();
+      if (!response.ok) throw Object.assign(new Error(), {status: response.status});
       const {first, last, day, slots} = await response.json();
       if (mine !== asked) return;
       Object.assign($('day'), {min: first, max: last, value: day});
@@ -97,19 +108,18 @@ export function startContact() {
       note.textContent = slots.length
         ? weekday(day) + ', ' + shortDate(day) + '. Sample times. One hour. Manila time.'
         : 'No free times on this date. Choose a different date or branch.';
-    } catch {
+    } catch (error) {
       if (mine !== asked) return;
       $('time').replaceChildren(new Option('Select a time', ''));
       note.classList.add('message--error');
-      note.textContent = 'We cannot load the times. Use a date in the next 30 days, or try again.';
+      if (error.status === 400) note.textContent = 'Use a date in the next 30 days.';
+      else note.replaceChildren('We cannot load the times. ', make('button.under', {type: 'button', onclick: loadTimes}, 'Try again'));
     }
   }
 
   async function send() {
     const data = {vehicle: $('vehicle').value.trim(), branch: branch(), service: $('service').value, contact: $('contact').value.trim(), plan};
     if (way === 'book') Object.assign(data, {day: $('day').value, time: $('time').value});
-    const text = JSON.stringify([way, data]);
-    if (text !== last.data) last = {data: text, key: crypto.randomUUID()};
     const controls = [$('requestFields'), ...all('.tabs button, .request-go button', form)];
     form.setAttribute('aria-busy', 'true');
     controls.forEach(control => { control.disabled = true; });
@@ -117,7 +127,7 @@ export function startContact() {
     let problem = null;
     let record;
     try {
-      record = await post(way === 'book' ? 'bookings' : 'inquiries', {...data, request: last.key});
+      record = await post(way === 'book' ? 'bookings' : 'inquiries', {...data, request: requestKey()});
     } catch (error) {
       problem = error;
     }
@@ -127,16 +137,16 @@ export function startContact() {
       const status = problem.status;
       fail(status === 409 ? 'That time was just reserved. Choose a different time.'
         : status === 400 ? 'We could not read a field. Check your details.'
-        : 'We could not confirm your request. Check your connection, then press the button again. It is safe: we save your request only one time.');
+        : 'We could not confirm your request. Check your connection, then press the button again. It is safe: we keep only one request.');
       if (status === 409) {
-        if (phone.matches) { step = 2; const message = $('requestError').textContent; render(); fail(message); }
+        if (phone.matches) { step = 2; history.replaceState({...history.state, step}, ''); const message = $('requestError').textContent; render(); fail(message); }
         $('time').value = '';
         await loadTimes();
         $('time').focus();
       }
       return;
     }
-    last = {data: '', key: ''};
+    sessionStorage.removeItem('request-' + way);
     if (way === 'book') {
       sessionStorage.setItem('booking', JSON.stringify(record));
       sessionStorage.removeItem('quoteRecommendation');
@@ -145,6 +155,7 @@ export function startContact() {
     }
     $('requestFields').hidden = $('requestGo').hidden = true;
     $('requestDone').hidden = false;
+    $('doneContact').textContent = data.contact;
     $('requestStep').textContent = 'Done';
     $('requestDone').focus({preventScroll: true});
   }
@@ -163,16 +174,32 @@ export function startContact() {
     section.classList.add('open');
     $('ways').inert = phone.matches;
     go(1);
+    mark();
     loadTimes();
   }
+  // On a phone, the Back button of the browser goes one step back in the sheet, then closes it.
+  function mark() {
+    if (phone.matches) history.pushState({sheet: way, step, deep: (history.state?.deep || 0) + 1}, '');
+  }
+  addEventListener('popstate', ({state}) => {
+    if (!section.classList.contains('open')) return;
+    if (!phone.matches || !state?.sheet) return shut();
+    way = state.sheet;
+    go(state.step);
+    loadTimes();
+  });
   function close() {
+    if (history.state?.deep) history.go(-history.state.deep);
+    else shut();
+  }
+  function shut() {
     section.classList.remove('open');
     $('ways').inert = false;
     (opener?.isConnected && opener !== document.body ? opener : $('ways').querySelector('button')).focus({preventScroll: true});
   }
   function next() {
     if (!complete()) return;
-    if (phone.matches && step < 3) go(step + 1);
+    if (phone.matches && step < 3) { go(step + 1); mark(); }
     else send();
   }
 
@@ -181,7 +208,7 @@ export function startContact() {
     if (!form.hasAttribute('aria-busy') && $('requestDone').hidden) next();
   });
   $('requestNext').addEventListener('click', next);
-  $('requestBack').addEventListener('click', () => step > 1 ? go(step - 1) : close());
+  $('requestBack').addEventListener('click', () => history.state?.deep ? history.back() : step > 1 ? go(step - 1) : shut());
   $('closeRequest').addEventListener('click', close);
   form.addEventListener('keydown', event => { if (event.key === 'Escape' && phone.matches) close(); });
   all('.way[data-way]').forEach(button => button.addEventListener('click', () => open({way: button.dataset.way})));
@@ -205,10 +232,11 @@ export function startContact() {
   all('[name=branch]', form).forEach(input => input.addEventListener('change', loadTimes));
   $('day').addEventListener('change', loadTimes);
   $('bookAfter').addEventListener('click', () => open({way: 'book'}));
-  $('againRequest').addEventListener('click', () => { render(); close(); });
+  $('againRequest').addEventListener('click', close);
   // The Back button can show the old page again. The free times can be different now.
   addEventListener('pageshow', event => { if (event.persisted) loadTimes(); });
 
+  if (history.state?.sheet) history.replaceState(null, '');  // after a reload, the sheet is closed
   render();
   return open;
 }

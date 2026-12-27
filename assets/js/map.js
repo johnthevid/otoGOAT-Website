@@ -114,7 +114,7 @@ export function startMap(bookingLink) {
   pins.forEach((pin, i) => pin.addEventListener('click', () => choose(i)));
   all('.spot h3 button').forEach((button, i) => button.addEventListener('click', () => choose(i)));
   all('[data-route]').forEach(link => { link.href = directions(BRANCHES[link.dataset.route]); });
-  $('nextBranch').addEventListener('click', () => look(closeUp((branch + 1) % 3), (branch + 1) % 3));
+  $('nextBranch').addEventListener('click', () => { const i = (Math.max(0, branch) + 1) % 3; look(closeUp(i), i); });
   $('prevBranch').addEventListener('click', () => { const i = (Math.max(0, branch) + 2) % 3; look(closeUp(i), i); });
   $('zoomIn').addEventListener('click', () => zoom(1));
   $('zoomOut').addEventListener('click', () => zoom(-1));

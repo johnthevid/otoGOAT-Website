@@ -4,6 +4,7 @@ import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sqlite3
 from contextlib import closing
@@ -45,27 +46,41 @@ class Taken(Exception):
     """Another active booking has this branch, day and time."""
 
 
+def reachable(contact):
+    """An email address, or a telephone number with 7 digits or more. The page has the same rule in logic.js."""
+    return bool(re.search(r"[^\s@]@[^\s@]+\.[^\s@]", contact)) or len(re.findall(r"[0-9]", contact)) >= 7
+
+
 def booking_record(row):
     return {k: row[k] for k in ("reference", "vehicle", "branch", "service", "contact", "day", "time")}
 
 
 def reserve(db, fields, day, slot, plan="", request=None):
-    """Save one booking and return its record. The same request key returns the same record."""
+    """Save one booking and return its record.
+
+    One request key has one active booking. If the customer did not get our answer and sends the key again,
+    the new details replace the old ones."""
     if db.in_transaction:
         db.commit()
     db.execute("BEGIN IMMEDIATE")
     if request:
-        row = db.execute("SELECT * FROM bookings WHERE request=?", (request,)).fetchone()
-        if row:
-            db.commit()
-            return booking_record(row)
-    if not day or slot not in schedule(day, fields[1])["slots"]:
+        # Staff cancelled it: a new try is a new booking.
+        db.execute("UPDATE bookings SET request=NULL WHERE request=? AND cancelled=1", (request,))
+        old = db.execute("SELECT * FROM bookings WHERE request=?", (request,)).fetchone()
+    else:
+        old = None
+    same_slot = old and (old["branch"], old["day"], old["time"]) == (fields[1], day, slot)
+    if not same_slot and (not day or slot not in schedule(day, fields[1])["slots"]):
         db.rollback()
         raise ValueError
-    reference = secrets.token_hex(6).upper()
+    reference = old["reference"] if old else secrets.token_hex(6).upper()
     try:
-        db.execute("INSERT INTO bookings(vehicle,branch,service,contact,day,time,reference,plan,request) VALUES(?,?,?,?,?,?,?,?,?)",
-                   (*fields, day, slot, reference, plan, request))
+        if old:
+            db.execute("UPDATE bookings SET vehicle=?,branch=?,service=?,contact=?,day=?,time=?,plan=? WHERE reference=?",
+                       (*fields, day, slot, plan, reference))
+        else:
+            db.execute("INSERT INTO bookings(vehicle,branch,service,contact,day,time,reference,plan,request) VALUES(?,?,?,?,?,?,?,?,?)",
+                       (*fields, day, slot, reference, plan, request))
     except sqlite3.IntegrityError:
         db.rollback()
         raise Taken from None
@@ -126,6 +141,32 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def video(self, file):
+        """Send a video in parts. The browser asks for a range when the customer moves the time bar."""
+        size = file.stat().st_size
+        first, last, status = 0, size - 1, 200
+        asked = re.fullmatch(r"bytes=([0-9]+)-([0-9]*)", self.headers.get("Range", ""))
+        if asked:
+            first, last, status = int(asked[1]), min(int(asked[2] or last), last), 206
+            if first > last:
+                return self.reply(416, {}, headers=[("Content-Range", f"bytes */{size}")])
+        self.send_response(status)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Content-Length", str(last - first + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        if status == 206:
+            self.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+        self.end_headers()
+        with file.open("rb") as stream:
+            stream.seek(first)
+            left = last - first + 1
+            try:
+                while left > 0 and (part := stream.read(min(left, 262144))):
+                    self.wfile.write(part)
+                    left -= len(part)
+            except ConnectionError:
+                self.close_connection = True  # the customer closed the video
+
     def staff(self):
         if hmac.compare_digest(self.headers.get("Authorization", "").encode(), self.server.auth):
             return True
@@ -178,6 +219,8 @@ class Handler(BaseHTTPRequestHandler):
         file = ROOT / name
         if not name or not file.is_file():
             return self.reply(404, {})
+        if file.suffix == ".mp4":
+            return self.video(file)
         self.reply(200, file.read_bytes(), STATIC.get(file.suffix) or mimetypes.guess_type(name)[0] or "application/octet-stream")
 
     def do_POST(self):
@@ -197,7 +240,7 @@ class Handler(BaseHTTPRequestHandler):
             with closing(connect()) as db, db:
                 if self.path in ("/api/inquiries", "/api/bookings"):
                     fields = [data[k].strip() for k in ("vehicle", "branch", "service", "contact")]
-                    if fields[1] not in BRANCHES or any(not s or len(s) > 200 for s in fields):
+                    if fields[1] not in BRANCHES or any(not s or len(s) > 200 for s in fields) or not reachable(fields[3]):
                         raise ValueError
                     plan = data.get("plan", "")
                     if not isinstance(plan, str) or len(plan) > 2000:
@@ -207,7 +250,8 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError
                     if self.path == "/api/bookings":
                         return self.reply(201, reserve(db, fields, data["day"], data["time"], plan, request))
-                    db.execute("INSERT INTO inquiries(vehicle,branch,service,contact,plan,request) VALUES(?,?,?,?,?,?) ON CONFLICT(request) DO NOTHING",
+                    db.execute("INSERT INTO inquiries(vehicle,branch,service,contact,plan,request) VALUES(?,?,?,?,?,?) "
+                               "ON CONFLICT(request) DO UPDATE SET vehicle=excluded.vehicle,branch=excluded.branch,service=excluded.service,contact=excluded.contact,plan=excluded.plan",
                                (*fields, plan, request))
                 elif self.path in ("/api/cancel-booking", "/api/restore-booking"):
                     change = cancel if self.path == "/api/cancel-booking" else restore

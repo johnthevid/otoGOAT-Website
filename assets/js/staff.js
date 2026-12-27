@@ -28,6 +28,7 @@ function carPhoto(vehicle) {
   return car ? make('img', {src: '/assets/photos/crop-' + car.slug + '.webp', alt: ''}) : null;
 }
 const words = (title, ...lines) => make('span.row-text', make('b', title), ...lines.map(line => make('span', line)));
+const reach = contact => make('a', {href: contact.includes('@') ? 'mailto:' + contact.trim() : 'tel:' + contact.replace(/[^+0-9]/g, '')}, contact);
 const estimate = item => item.plan && make('details', make('summary', 'Planner estimate'), make('p', item.plan));
 const when = booking => weekday(booking.day, 'short') + ' ' + shortDate(booking.day) + ' at ' + booking.time;
 const sent = row => shortDate(new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Manila'}).format(new Date(row.created.replace(' ', 'T') + 'Z')));
@@ -110,7 +111,7 @@ function today({bookings, inquiries}) {
 
 function inbox({inquiries}) {
   const card = (row, tag) => make('article.inquiry', make('div.inquiry-top', carIcon(row.vehicle), make('time', sent(row)),
-    words(row.vehicle, row.service, row.branch, row.contact)), estimate(row),
+    words(row.vehicle, row.service, row.branch, reach(row.contact))), estimate(row),
   make('div.inquiry-actions', ...[setStatus(row, 1), setStatus(row, -1)].map(control => {
     if (control) control.dataset.key += tag;
     return control || null;
@@ -143,13 +144,13 @@ function calendar({bookings}) {
     wide('div.calendar', make('div.week', make('span'), ...days.map(date => make('div.day-head' + (date === data.today ? '.now' : ''), weekday(date, 'short'), make('b', dayNumber(date)))), ...cells),
       make('aside.box-panel.chosen', {'aria-label': 'Chosen assessment', 'aria-live': 'polite'}, ...(booking
         ? [carPhoto(booking.vehicle), make('h2', booking.vehicle), make('p', make('b', when(booking))),
-          make('p', booking.service, make('br'), booking.branch, make('br'), booking.contact, make('br'), 'Reference ' + booking.reference),
+          make('p', booking.service, make('br'), booking.branch, make('br'), reach(booking.contact), make('br'), 'Reference ' + booking.reference),
           booking.cancelled ? make('p', make('b', 'This reservation is cancelled.')) : null, toggleBooking(booking), estimate(booking)]
         : [make('p.empty', 'Choose an assessment to see it here.')]))),
     narrow('div', make('div.days', {role: 'group', 'aria-label': 'Day'}, ...days.map(date => button('', 'day-' + date, [weekday(date, 'short'), make('b', dayNumber(date)), make('small', count(live(date), 'car', 'cars'))],
       () => { day = date; render(); }, {'aria-pressed': String(date === day), 'aria-label': weekday(date) + ' ' + longDate(date) + ', ' + count(live(date), 'car', 'cars')}))),
     ...on(day).map(one => make('div.row.day-row' + (one.cancelled ? '.off' : ''), make('time', one.time), carIcon(one.vehicle),
-      words(one.vehicle, one.service, one.cancelled ? 'Cancelled' : one.branch, one.contact), toggleBooking(one, true))),
+      words(one.vehicle, one.service, one.cancelled ? 'Cancelled' : one.branch), toggleBooking(one, true), reach(one.contact))),
     on(day).length ? null : make('p.empty', 'No cars on this day.'))
   ];
 }

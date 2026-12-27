@@ -38,7 +38,7 @@ MOST = 3  # bookings in one database
 
 def reserve(db, slot, key):
     branch, day, time = slot
-    return server.reserve(db, ("Car", branch, "Tint", "me"), day, time, "plan", key)
+    return server.reserve(db, ("New car", branch, "Film", "you"), day, time, "new plan", key)
 
 
 def rows(db):
@@ -83,15 +83,19 @@ def one_booking_for_one_slot(db):
 
 
 def check_reserve():
-    """reserve saves one record for a free slot, refuses a taken slot, and gives the same record for the same key."""
+    """reserve saves one record for a free slot, refuses a taken slot, and changes the one active booking of the same key."""
     count = 0
     for state in states():
         for slot in range(3):
             for key in range(3):
                 db = database(state)
                 before = rows(db)
-                old = next((r for r in before if r["request"] and r["request"] == KEYS[key]), None)
-                taken = any(s == slot and not cancelled for s, _, cancelled in state)
+                old = next((n for n, (_, k, _) in enumerate(state) if key and k == key), None)
+                taken = any(s == slot and not cancelled and (key == 0 or k != key) for s, k, cancelled in state)
+                expected = [dict(r) for r in before]
+                if old is not None and before[old]["cancelled"]:
+                    expected[old]["request"] = None
+                    old = None
                 try:
                     record = reserve(db, SLOTS[slot], KEYS[key])
                 except server.Taken:
@@ -99,16 +103,20 @@ def check_reserve():
                 assert not db.in_transaction, "the transaction stays open"
                 now = rows(db)
                 one_booking_for_one_slot(db)
-                assert now[:len(before)] == before, "reserve changed a different booking"
-                if old:
-                    assert now == before and record == server.booking_record(old), "the same key did not give the same record"
-                elif taken:
-                    assert now == before and record is None, "a taken slot was not refused"
+                branch, day, time = SLOTS[slot]
+                details = dict(vehicle="New car", branch=branch, service="Film", contact="you", day=day, time=time, plan="new plan")
+                if taken:
+                    assert now == before and record is None, "a taken slot was not refused, or a booking changed"
+                elif old is not None:
+                    expected[old].update(details)
+                    assert now == expected, "the same key did not change its one booking"
+                    assert record == {"reference": before[old]["reference"], **{k: v for k, v in details.items() if k != "plan"}}, "the answer is not the saved record"
                 else:
+                    assert now[:len(before)] == expected, "reserve changed a different booking"
                     assert len(now) == len(before) + 1, "a free slot did not give one new record"
                     new = now[-1]
                     assert record == {k: new[k] for k in ("reference", "vehicle", "branch", "service", "contact", "day", "time")}, "the answer is not the saved record"
-                    assert (new["vehicle"], new["service"], new["contact"], new["plan"], new["cancelled"], new["request"]) == ("Car", "Tint", "me", "plan", 0, KEYS[key]), "a field was not saved"
+                    assert (new["vehicle"], new["service"], new["contact"], new["plan"], new["cancelled"], new["request"]) == ("New car", "Film", "you", "new plan", 0, KEYS[key]), "a field was not saved"
                     assert (new["branch"], new["day"], new["time"]) == SLOTS[slot], "the wrong slot was saved"
                 count += 1
     return f"{count} calls of reserve"
@@ -227,13 +235,23 @@ def check_requests():
         [t.join() for t in threads]
         return results
 
-    book = dict(vehicle=" Tesla ", branch="New Manila", service="Tint", contact="me", day="2027-01-07", time="09:00", plan="p")
-    results = together([{**book, "contact": f"c{n}", "request": f"r{n}"} for n in range(20)])
+    book = dict(vehicle=" Tesla ", branch="New Manila", service="Tint", contact="0917 000 0001", day="2027-01-07", time="09:00", plan="p")
+    results = together([{**book, "contact": f"c{n}@example.com", "request": f"r{n}"} for n in range(20)])
     assert sorted(s for s, _ in results) == [201] + [409] * 19, "20 different customers did not give one booking"
     results = together([{**book, "time": "10:00", "request": "same"}] * 20)
     assert all(s == 201 for s, _ in results) and len({r["reference"] for _, r in results}) == 1, "20 tries of one customer did not give one booking"
     first = results[0][1]
+    # Timing decides what a race does, so try many times.
+    for n in range(24):
+        again = {**book, "day": f"2027-01-{8 + n // 8:02d}", "time": f"{9 + n % 8:02d}:00", "request": f"again{n}"}
+        answers = together([again] * 40)
+        assert all(s == 201 for s, _ in answers) and len({r["reference"] for _, r in answers}) == 1, "40 tries of one customer did not give one booking"
     assert first["vehicle"] == "Tesla" and "plan" not in first
+    # The customer did not get the answer, changes the contact and the time, and tries again.
+    for change in ({"contact": "new@example.com"}, {"time": "16:00"}, {}):
+        status, record = call("/api/bookings", {**book, "time": "10:00", "request": "same", **change})
+        assert status == 201 and record == {**first, **change}, "a second try with a change did not change the one booking"
+    assert call("/api/bookings", {**book, "request": "same"})[0] == 409
 
     # The first day with a free time. Today is past 16:00.
     day = call("/api/availability?branch=New+Manila")[1]
@@ -246,7 +264,7 @@ def check_requests():
     for _ in range(2):
         assert call("/api/inquiries", {**ask, "branch": "Not sure yet", "request": "q"})[0] == 200
     assert call("/api/events", {"kind": "view"})[0] == 200
-    bad = [{**book, "contact": " "}, {**book, "vehicle": "x" * 201}, {**book, "branch": "Not sure yet"}, {**book, "time": "09:15"}, {**book, "request": 5},
+    bad = [{**book, "contact": " "}, {**book, "contact": "a"}, {**book, "contact": "me@example"}, {**book, "contact": "0917 12"}, {**book, "vehicle": "x" * 201}, {**book, "branch": "Not sure yet"}, {**book, "time": "09:15"}, {**book, "request": 5},
            {**book, "request": ""}, {**book, "plan": "x" * 2001}, {**book, "service": None}, [], {}, {**book, "contact": "x" * 9000}]
     for item in bad:
         assert call("/api/bookings", item)[0] == 400, f"a bad request was accepted: {str(item)[:80]}"
@@ -257,7 +275,7 @@ def check_requests():
     for path, data in (("/staff", None), ("/brand", None), ("/api/staff", None), ("/api/status", {"id": 1, "status": "Closed"}), ("/api/cancel-booking", change), ("/api/restore-booking", change)):
         assert call(path, data)[0] == 401, f"{path} is open without a password"
     records = call("/api/staff", staff=True)[1]
-    assert (len(records["bookings"]), len(records["inquiries"]), records["counts"], records["views"][-1]) == (2, 1, {"view": 1}, ["2027-01-06", 1])
+    assert (len(records["bookings"]), len(records["inquiries"]), records["counts"], records["views"][-1]) == (26, 1, {"view": 1}, ["2027-01-06", 1])
     assert records["inquiries"][0]["status"] == "New" and records["inquiries"][0]["plan"] == "p"
     assert call("/api/status", {"id": 1, "status": "Quoted"}, True)[0] == 200
     assert call("/api/status", {"id": 9, "status": "Quoted"}, True)[0] == 404
@@ -271,7 +289,15 @@ def check_requests():
     assert call("/api/restore-booking", change, True)[0] == 409
     records = call("/api/staff", staff=True)[1]
     assert records["inquiries"][0]["status"] == "Quoted"
-    assert sum(not b["cancelled"] for b in records["bookings"]) == 2 and len(records["bookings"]) == 3
+    assert sum(not b["cancelled"] for b in records["bookings"]) == 26 and len(records["bookings"]) == 27
+
+    # A video in parts, so that the time bar works.
+    link = http.client.HTTPConnection("127.0.0.1", server.PORT, timeout=20)
+    size = (server.ROOT / "assets/lamborghini.mp4").stat().st_size
+    for asked, status, sent in (("bytes=0-1", 206, 2), (f"bytes={size - 5}-", 206, 5), (f"bytes={size}-", 416, 2), ("", 200, size)):
+        link.request("GET", "/assets/lamborghini.mp4", headers={"Host": host, "Range": asked})
+        answer = link.getresponse()
+        assert (answer.status, len(answer.read())) == (status, sent), f"the video range {asked} is wrong"
 
     # Other websites and private files.
     assert call("/api/bookings", book, Origin="http://example.com")[0] == 403

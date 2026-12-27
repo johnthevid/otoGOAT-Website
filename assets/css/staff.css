@@ -8,6 +8,7 @@ h2{margin:0;font:800 20px/1.3 var(--font-body);letter-spacing:0;text-transform:n
 .small:disabled{opacity:.5;cursor:progress}
 .quiet{min-height:44px;padding:0 8px;color:var(--color-text-muted);background:none;border:0;font-size:14px;font-weight:700;text-decoration:underline 1px;text-underline-offset:5px;cursor:pointer}
 .quiet--red{padding:0;color:var(--color-red-text)}
+.row-text a,.day-row>a,.chosen p a{text-decoration:underline 1px;text-underline-offset:3px}
 .empty{padding:28px 0;color:var(--color-text-muted);font-size:15px}
 .dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%}
 .car-icon{flex:none;display:grid;place-items:center;width:78px;height:56px;color:var(--color-text-muted)}
@@ -183,7 +184,7 @@ button.row{cursor:pointer}button.row:hover b{text-decoration:underline}
  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
  .days button{padding:9px 0;border:0;font-weight:600}
  .days b{font-size:22px;line-height:1.2}.days small{font-size:12px;font-weight:700}
- .day-row{min-height:92px}.day-row .small{padding:0 12px;background:none}
+ .day-row{flex-wrap:wrap;min-height:92px;padding:8px 0}.day-row>a{flex-basis:100%;padding:4px 0 4px 134px;font-size:14px;overflow-wrap:anywhere}.day-row .small{padding:0 12px;background:none}
  .day-row.off :is(time,b){color:#a3a3a3;text-decoration:line-through}
 
  .person{min-height:66px;gap:12px}

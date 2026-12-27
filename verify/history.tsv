@@ -25,3 +25,20 @@ ts	id	event	commit	hash	note	result
 2026-12-27T05:43:09Z	waived-assets-js-staff-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
 2026-12-27T05:43:09Z	waived-assets-js-planner-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
 2026-12-27T05:43:09Z	waived-assets-js-contact-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T06:00:11Z	reserve	amend	a22e6ae	f8dd54135d282775	was {"property":"reserve saves one record for a free slot, refuses a taken slot, and gives the same record for the same request key.","covers":"server.py","command":"python3 verify/check.py reserve","level":"bounded"} evidence: Review finding F1: a customer changed a field after a lost answer and got two bookings	unchecked
+2026-12-27T06:00:11Z	reserve	run	a22e6ae	f8dd54135d282775	exit 0, 14.9 s	holds
+2026-12-27T06:00:26Z	cancel	run	a22e6ae	f8dd54135d282775	exit 0, 10.8 s	holds
+2026-12-27T06:00:36Z	again	run	a22e6ae	f8dd54135d282775	exit 0, 1.9 s	holds
+2026-12-27T06:00:38Z	schedule	run	a22e6ae	f8dd54135d282775	exit 0, 0.3 s	holds
+2026-12-27T06:00:39Z	requests	run	a22e6ae	f8dd54135d282775	exit 0, 0.8 s	holds
+2026-12-27T06:00:39Z	prices	run	a22e6ae	73f5c24a441f4b9e	exit 0, 0.4 s	holds
+2026-12-27T06:00:44Z	requests	mutate	a22e6ae	f8dd54135d282775	killed 10, survived 2, invalid 0. 12 planted. Report in verify/mutation/requests.txt	killed 10 of 12
+2026-12-27T06:00:56Z	reserve	mutate	a22e6ae	f8dd54135d282775	killed 9, survived 0, invalid 0. 9 planted. Report in verify/mutation/reserve.txt	killed 9 of 9
+2026-12-27T06:00:56Z	cancel	sync	a22e6ae	f8dd54135d282775	read the change: request keys, contact rule, video ranges	holds
+2026-12-27T06:00:56Z	again	sync	a22e6ae	f8dd54135d282775	read the change: request keys, contact rule, video ranges	holds
+2026-12-27T06:00:56Z	schedule	sync	a22e6ae	f8dd54135d282775	read the change: request keys, contact rule, video ranges	holds
+2026-12-27T06:00:56Z	requests	sync	a22e6ae	f8dd54135d282775	read the change: request keys, contact rule, video ranges	holds
+2026-12-27T06:00:56Z	prices	sync	a22e6ae	73f5c24a441f4b9e	read the change: request keys, contact rule, video ranges	holds
+2026-12-27T06:01:37Z	requests	mutate	a22e6ae	f8dd54135d282775	killed 11, survived 1, invalid 0. 12 planted. Report in verify/mutation/requests.txt	killed 11 of 12
+2026-12-27T06:02:02Z	requests	mutate	a22e6ae	f8dd54135d282775	killed 11, survived 1, invalid 0. 12 planted. Report in verify/mutation/requests.txt	killed 11 of 12
+2026-12-27T06:02:02Z	requests	run	a22e6ae	f8dd54135d282775	exit 0, 3.8 s	holds

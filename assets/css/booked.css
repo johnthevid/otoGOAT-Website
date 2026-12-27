@@ -4,7 +4,7 @@ main>.booked{isolation:isolate;padding:0;border:0;overflow:hidden}
 .booked-none{padding:var(--section-top) var(--gutter)}
 .booked-none h1{font:italic 900 var(--text-headline)/.91 var(--font-display);letter-spacing:-.025em;text-transform:uppercase}
 .booked-none p{max-width:52ch;margin:0 0 28px}
-#bookedScreen{position:relative;height:max(720px,100svh - 86px)}
+#bookedScreen{position:relative;height:max(780px,100svh - 86px)}
 .booked-title h1{margin:0;font:italic 900 148px/.9 var(--font-display);letter-spacing:-.015em;text-transform:uppercase}
 .booked-title h1>span{display:block;overflow:hidden;padding:6px .1em 6px 0}
 .booked-title h1>span+span{margin-top:-20px}
@@ -29,21 +29,21 @@ main>.booked{isolation:isolate;padding:0;border:0;overflow:hidden}
  .booked-title{position:absolute;left:var(--side);top:60px}
  .booked-foot{position:absolute;left:var(--side);bottom:30px;gap:24px}
  .booked-credit{position:absolute;right:var(--side);bottom:20px;margin:0;color:#dcdcdc;font-size:12px}
- .booked-card{position:absolute;right:var(--side);top:clamp(24px,8vh,72px);bottom:clamp(48px,8vh,72px);width:400px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:36px 36px 24px;color:var(--color-ink);background:var(--color-sheet);border-radius:var(--radius-md);color-scheme:light;--focus:3px solid var(--color-ink);overflow:auto}
+ .booked-card{position:absolute;right:var(--side);top:clamp(24px,6vh,72px);bottom:clamp(48px,6vh,72px);width:400px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:30px 36px 18px;color:var(--color-ink);background:var(--color-sheet);border-radius:var(--radius-md);color-scheme:light;--focus:3px solid var(--color-ink);overflow:auto}
  .booked-card p{margin:0;color:inherit}
  #bookedWeekday{color:var(--color-ink-muted);font-weight:700}
  .booked-day{font-size:38px;font-weight:800;line-height:1.15;letter-spacing:-.035em}
  .booked-card .booked-time{margin-top:8px;font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
  .booked-time small{color:var(--color-ink-muted);font-size:15px;font-weight:600;letter-spacing:0}
- .booked-card dl{display:grid;gap:16px;margin:0;padding:22px 0;border-block:1px solid var(--color-line-sheet)}
+ .booked-card dl{display:grid;gap:11px;margin:0;padding:16px 0;border-block:1px solid var(--color-line-sheet)}
  .booked-card dt{color:var(--color-ink-muted);font-size:14px;font-weight:600}
- .booked-card dd{margin:3px 0 0;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+ .booked-card dd{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
  .booked-actions{display:grid;gap:10px}
  .booked-actions .box{min-height:54px}
  .booked-actions>div{display:flex;justify-content:space-between}
  .booked-actions .more{min-height:44px;font-size:15px}
 }
-@media(min-width:901px) and (max-width:1200px){.booked-title h1{font-size:112px}.booked-card{width:360px;padding-inline:28px}}
+@media(min-width:901px) and (max-width:1200px){.booked-title p{max-width:280px}.booked-title h1{font-size:112px}.booked-card{width:360px;padding-inline:28px}}
 
 @media(max-width:900px){
  #bookedScreen{height:max(760px,100svh - 64px)}
@@ -61,7 +61,8 @@ main>.booked{isolation:isolate;padding:0;border:0;overflow:hidden}
  .film-sheet .film-logo{position:absolute;left:calc(50% - 120px);top:96px;width:240px;height:auto;opacity:.92}
  .film-curl{position:absolute;left:371px;top:-108px;width:420px;height:1115px;max-width:none;transform-origin:341px 50%;transform:translateX(-900px)}
  .booked-title{position:absolute;inset:22px 0 auto;text-align:center}
- .booked-title h1{padding-left:6px;font-size:62px;white-space:nowrap}
+ .booked-title .label{display:inline-block;margin-top:10px}
+ .booked-title h1{padding-left:6px;font-size:min(62px,15.9vw);white-space:nowrap}
  .booked-title h1>span,.booked-title h1>span+span{display:inline-block;margin:0;vertical-align:top;padding-block:5px}
  .booked-title p{margin:6px 0 0;font-size:17px;line-height:1.4}
  .booked-list{position:absolute;left:20px;right:20px;bottom:56px;max-width:560px;margin:auto}
@@ -70,9 +71,11 @@ main>.booked{isolation:isolate;padding:0;border:0;overflow:hidden}
  .booked-list p{min-width:0;margin:0;padding:6px 0;line-height:1.35}
  .booked-list b,.booked-list span{display:block;overflow-wrap:anywhere}
  .booked-list b{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.01em}
+ #listVehicle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .booked-list span{color:#cfcfcf;font-size:14px;font-weight:600}
  .booked-list>.booked-links{gap:10px;padding-top:14px}
- .booked-links .box{flex:1;padding:0 6px;font-size:15px}
+ .booked-list>.booked-links{flex-wrap:wrap}
+ .booked-links .box{flex:1 1 140px;padding:0 6px;font-size:15px}
  .booked-foot{position:absolute;left:20px;right:20px;bottom:6px;max-width:560px;margin:auto;justify-content:space-between}
 }
 /* Phones wider than the film sheet of the design show the car without the film. */

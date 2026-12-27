@@ -95,6 +95,9 @@ export function buildPlan(goals, vehicle, type, usage, budget) {
     notes: [...facts, ...lines.map(line => line.name + ' · ' + line.text), estimate, 'Sample prices.'].join('\n')};
 }
 
+// An email address, or a telephone number with 7 digits or more. server.py has the same rule.
+export const reachable = contact => /[^\s@]@[^\s@]+\.[^\s@]/.test(contact) || contact.replace(/[^0-9]/g, '').length >= 7;
+
 /* Dates. A day is "2027-01-06" and a time is "13:00", both in Manila. */
 const asDate = day => new Date(day + 'T00:00:00Z');
 const part = (day, options) => new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', ...options}).format(asDate(day));
