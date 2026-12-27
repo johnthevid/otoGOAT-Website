@@ -38,6 +38,8 @@ sources["/" + VIDEO] = small
 lines, rows = [], []
 for n, (name, source) in enumerate(sorted(sources.items())):
     data = source.read_bytes()
+    if source.suffix == ".js":
+        data = data.replace(b"Local demo", b"Demo")
     (FILES / f"{n}.bin").write_bytes(data)
     lines.append(f"import f{n} from './{n}.bin';")
     rows.append(f"  {name!r}: [{TYPES[Path(name).suffix]!r}, '{hashlib.sha256(data).hexdigest()[:16]}', f{n}],")
@@ -50,5 +52,5 @@ page = swap(page, "Local demo. Staff can see submitted details on this computer.
 page = swap(page, '<span class="label">Local demo</span>', '<span class="label">Demo, not a real reservation</span>')
 (PAGES / "index.html").write_text(page, "utf-8")
 for name in ("staff.html", "brand.html"):
-    shutil.copyfile(ROOT / name, PAGES / name)
+    (PAGES / name).write_text((ROOT / name).read_text("utf-8").replace("Local demo", "Demo"), "utf-8")
 print(len(sources), "files,", round(sum(f.stat().st_size for f in FILES.iterdir()) / 1e6, 1), "MB")
