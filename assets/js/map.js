@@ -20,7 +20,7 @@ const PANEL = 230;                          // moves a branch to the right of th
 export function startMap(bookingLink) {
   const map = $('map');
   const pins = all('.pin', map);
-  const layers = LAYERS.map(layer => make('img', {alt: '', style: 'width:' + layer.w + 'px;height:' + layer.h + 'px'}));
+  const layers = LAYERS.map(layer => make('img', {alt: '', hidden: true, style: 'width:' + layer.w + 'px;height:' + layer.h + 'px'}));
   const places = PLACES.map(([name]) => make('span', name));
   $('mapLayers').append(...layers, ...places);
   let branch = -1;
@@ -64,7 +64,10 @@ export function startMap(bookingLink) {
       const left = x - layer.w * k / 2, top = y - layer.h * k / 2;
       const on = i === 0 || view.z > (layer.z > 17 ? (small ? 15.6 : 16.15) : (small ? 14 : 14.35));
       const seen = left < map.clientWidth && left + layer.w * k > 0 && top < map.clientHeight && top + layer.h * k > 0;
-      if (on && seen && near && !layers[i].src) layers[i].src = '/assets/map/' + layer.src + '.webp';
+      if (on && seen && near && layers[i].hidden) {
+        layers[i].src = '/assets/map/' + layer.src + '.webp';
+        layers[i].hidden = false;
+      }
       layers[i].style.opacity = on ? 1 : 0;
       layers[i].style.transform = 'translate(' + left.toFixed(2) + 'px,' + top.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')';
     });
