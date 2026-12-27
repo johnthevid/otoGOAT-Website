@@ -1,0 +1,10 @@
+// The public demo on Cloudflare. "python demo/build.py" makes the files and pages folders first.
+{
+  "name": "otogoat-demo",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {"bindings": [{"name": "SHOP", "class_name": "Shop"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Shop"]}]
+}

@@ -1,13 +1,13 @@
 # Project analysis: OtoGOAT website
 
-Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. Three parallel checks were made: design, code and brand. "Tested" means that we saw the result. "Read" means that it comes from the code.
+Date: 2026-12-26, updated 2026-12-27 for the new website. Examined version: commit `7e53bb5`, before the design system. Three parallel checks were made: design, code and brand. "Tested" means that we saw the result. "Read" means that it comes from the code.
 
 ## What is there
 
-- One page (`index.html`) shows six views: home, services, garage, branches, about and contact.
-- `site.js` runs the planner, the garage, the branch finder and the forms.
+- One page (`index.html`) shows seven views: home, services, garage, branches, about, contact and the booking confirmation.
+- `assets/js/` has one file for each part: home, planner, map, contact, booking confirmation and staff. `logic.js` has the data and the rules without a page.
 - `server.py` serves the files and keeps inquiries, bookings and click counts in SQLite.
-- `staff.html` shows the inbox and the bookings behind one shared password.
+- `staff.html` is the back office behind one shared password: today, inquiries, calendar, customers and website activity.
 - The project is a local demo. The server accepts requests from the same computer only.
 
 ## What is good
@@ -44,25 +44,29 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 1. The server refuses all addresses except localhost (tested). Hosting needs a plan.
 2. Nothing stops abuse. A script saved 300 inquiries in 0.5 seconds and booked all 240 future slots of one branch (tested).
 3. Contact details have no privacy notice, time limit or deletion. The staff share one password (read).
-4. The Lamborghini video is 32 MB. It started after 48 seconds on a simulated 20 Mbps connection (tested).
+4. The Lamborghini video is 32 MB. It started after 48 seconds on a simulated 20 Mbps connection (tested). It now loads only after the customer presses play.
 5. There is no picture or text for social sharing, and no sitemap (tested).
 
-### Faults
-1. If a customer changes the form while it sends, the confirmation can show the wrong booking (tested).
-2. If the connection fails after a booking, the customer sees "just reserved" for their own slot (tested).
-3. After the browser Back button, the booking fields can stay hidden (tested).
-4. The booking date starts at today. After 16:00 there are no times, so the customer sees "No times left" (tested).
-5. After an inquiry, the form changes to a booking form without a clear step.
-6. Only the home page has a main heading (H1) for search engines.
-7. The planner has five brands and no "Other". Porsche, Tesla, ZEEKR and Ducati owners cannot finish it (tested).
+### Faults corrected in the new website
+| Fault | Now |
+|---|---|
+| A change during the send gave a confirmation of the wrong booking | The confirmation shows the record that the server saved |
+| After a lost connection, the customer saw "just reserved" for their own slot | Each request has a key. A second try, also with a changed field, keeps one booking |
+| After the Back button, the booking fields stayed hidden | The page address has the state, and the fields agree with it |
+| After 16:00 the first date had no times | The form starts at the first day with a free time |
+| After an inquiry, the form changed to a booking form without a clear step | The customer sees "We have your request", then can press Book an assessment |
+| Only the home page had a main heading | Each view has one main heading |
+| The server accepted any text as a contact | It accepts only an email address or a telephone number, and the confirmation shows it |
+| The planner had no "Other" brand | "Other" accepts all vehicles |
 
 ### Content that must not go public
 1. The "before" half of each comparison is the same photo, made dull by the computer.
-2. "Find my nearest branch" always gives New Manila.
+2. "Find my nearest branch" uses a demo position and always gives New Manila. The map says "You (demo)".
 3. The peso prices are demo prices.
-4. All eight builds say that the work is unconfirmed.
+4. The work on the eight builds is not confirmed.
 5. The New Manila storefront is a concept picture.
-6. The local demo notes and the public link to the staff page.
+6. The booking times are sample times, and the street address and the map pin of Ortigas Extension are not confirmed.
+7. The local demo notes and the public link to the staff page.
 
 ## The owner must supply
 
@@ -70,7 +74,7 @@ Date: 2026-12-26. Examined version: commit `7e53bb5`, before the design system. 
 2. The service list, product brands, warranties and prices.
 3. For each car: the work, the consent of the owner and a real "before" photo.
 4. Consent from the people in the video.
-5. Permission for the logos of the car makers, or approval to use names only.
+5. Permission for the logos of the car makers. The website now shows names only.
 6. Branch addresses, hours, telephone numbers and storefront photos.
 7. The audience: enthusiasts only, or all car owners.
 

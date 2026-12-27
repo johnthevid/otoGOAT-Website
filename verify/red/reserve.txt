@@ -1,0 +1,7 @@
+# made by 100x verify mutate
+# command: python3 verify/check.py reserve
+# defect: server.py:106 edit: no unique slot
+# exit: 1
+# digest: 218784276d582e57
+FAIL  reserve. a planted defect made the check fail at server.py:106: edit: no unique slot (exit 1)
+FAIL reserve: two active bookings have the same slot

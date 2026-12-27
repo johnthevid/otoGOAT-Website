@@ -1,0 +1,395 @@
+$ node verify/logic.mjs
+mutate prices
+files assets/js/logic.js
+planted 300 of 520 possible edits (sampled, seed 1, at most 300).
+killed    224. The check failed on a planted defect.
+survived  76. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     224 of 300 caught of the defects that ran, 74.7%.
+
+survivors. Each is a defect the check did not notice.
+  assets/js/logic.js:4  number: 34 becomes 35
+  assets/js/logic.js:5  number: 26 becomes 27
+  assets/js/logic.js:5  number: 37 becomes 38
+  assets/js/logic.js:7  number: 74 becomes 75
+  assets/js/logic.js:7  number: 58 becomes 59
+  assets/js/logic.js:8  word: 'Restoration' becomes 'tesla-red'
+  assets/js/logic.js:8  word: 'Restoration' becomes 'porsche'
+  assets/js/logic.js:8  word: 'Restoration' becomes 'olive-sedan'
+  assets/js/logic.js:8  number: 66 becomes 67
+  assets/js/logic.js:17  word: 'ZEEKR' becomes 'Restoration'
+  assets/js/logic.js:17  word: 'ZEEKR' becomes 'blue-crossover'
+  assets/js/logic.js:40  number: 214.06423466666666 becomes 215.06423466666666
+  assets/js/logic.js:43  number: 117.51353338835587 becomes 118.51353338835587
+  assets/js/logic.js:46  word: 'Novaliches' becomes 'blue-crossover'
+  assets/js/logic.js:46  word: 'Novaliches' becomes 'green-mustang'
+  assets/js/logic.js:46  word: 'Novaliches' becomes 'olive-sedan'
+  assets/js/logic.js:46  number: 214.05751466666666 becomes 215.05751466666666
+  assets/js/logic.js:56  word: 'Vios' becomes 'Restoration'
+  assets/js/logic.js:56  word: 'Vios' becomes 'tesla-red'
+  assets/js/logic.js:56  word: 'Vios' becomes 'porsche'
+  assets/js/logic.js:56  word: 'Vios' becomes 'blue-crossover'
+  assets/js/logic.js:56  word: 'Vios' becomes 'olive-sedan'
+  assets/js/logic.js:56  word: 'Fortuner' becomes 'Restoration'
+  assets/js/logic.js:56  word: 'Fortuner' becomes 'porsche'
+  assets/js/logic.js:56  word: 'Fortuner' becomes 'blue-crossover'
+  assets/js/logic.js:56  word: 'Fortuner' becomes 'green-mustang'
+  assets/js/logic.js:56  word: 'Hilux' becomes 'Restoration'
+  assets/js/logic.js:56  word: 'Hilux' becomes 'tesla-red'
+  assets/js/logic.js:56  word: 'Hilux' becomes 'porsche'
+  assets/js/logic.js:56  word: 'Hilux' becomes 'green-mustang'
+  assets/js/logic.js:56  word: 'Hilux' becomes 'olive-sedan'
+  assets/js/logic.js:57  word: 'City' becomes 'Restoration'
+  assets/js/logic.js:57  word: 'City' becomes 'tesla-red'
+  assets/js/logic.js:57  word: 'City' becomes 'green-mustang'
+  assets/js/logic.js:57  word: 'City' becomes 'olive-sedan'
+  assets/js/logic.js:57  word: 'CR-V' becomes 'tesla-red'
+  assets/js/logic.js:57  word: 'CR-V' becomes 'blue-crossover'
+  assets/js/logic.js:57  word: 'Brio' becomes 'porsche'
+  assets/js/logic.js:57  word: 'Brio' becomes 'blue-crossover'
+  assets/js/logic.js:57  word: 'Brio' becomes 'olive-sedan'
+  assets/js/logic.js:58  word: 'Triton' becomes 'tesla-red'
+  assets/js/logic.js:58  word: 'Triton' becomes 'porsche'
+  assets/js/logic.js:58  word: 'Triton' becomes 'green-mustang'
+  assets/js/logic.js:59  word: 'Almera' becomes 'blue-crossover'
+  assets/js/logic.js:59  word: 'Almera' becomes 'olive-sedan'
+  assets/js/logic.js:59  word: 'Terra' becomes 'Restoration'
+  assets/js/logic.js:59  word: 'Terra' becomes 'tesla-red'
+  assets/js/logic.js:59  word: 'Terra' becomes 'porsche'
+  assets/js/logic.js:59  word: 'Terra' becomes 'olive-sedan'
+  assets/js/logic.js:59  word: 'Navara' becomes 'Restoration'
+  assets/js/logic.js:59  word: 'Navara' becomes 'tesla-red'
+  assets/js/logic.js:59  word: 'Navara' becomes 'porsche'
+  assets/js/logic.js:59  word: 'Navara' becomes 'blue-crossover'
+  assets/js/logic.js:59  word: 'Navara' becomes 'olive-sedan'
+  assets/js/logic.js:60  word: 'Mustang' becomes 'Restoration'
+  assets/js/logic.js:60  word: 'Mustang' becomes 'tesla-red'
+  assets/js/logic.js:60  word: 'Mustang' becomes 'blue-crossover'
+  assets/js/logic.js:60  word: 'Mustang' becomes 'green-mustang'
+  assets/js/logic.js:60  word: 'Mustang' becomes 'olive-sedan'
+  assets/js/logic.js:60  word: 'Everest' becomes 'Restoration'
+  assets/js/logic.js:60  word: 'Everest' becomes 'tesla-red'
+  assets/js/logic.js:60  word: 'Everest' becomes 'blue-crossover'
+  assets/js/logic.js:60  word: 'Everest' becomes 'green-mustang'
+  assets/js/logic.js:60  word: 'Everest' becomes 'olive-sedan'
+  assets/js/logic.js:60  word: 'Ranger' becomes 'Restoration'
+  assets/js/logic.js:60  word: 'Ranger' becomes 'green-mustang'
+  assets/js/logic.js:60  word: 'Ranger' becomes 'olive-sedan'
+  assets/js/logic.js:70  number: 6000 becomes 6001
+  assets/js/logic.js:71  word: 'en-PH' becomes 'porsche'
+  assets/js/logic.js:71  word: 'en-PH' becomes 'olive-sedan'
+  assets/js/logic.js:100  word: 'en-US' becomes 'porsche'
+  assets/js/logic.js:100  word: 'en-US' becomes 'green-mustang'
+  assets/js/logic.js:114  word: '0' becomes 'porsche'
+  assets/js/logic.js:114  word: '0' becomes 'blue-crossover'
+  assets/js/logic.js:114  word: '0' becomes 'green-mustang'
+  assets/js/logic.js:114  word: '0' becomes 'olive-sedan'
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  survived  assets/js/logic.js:4  number: 34 becomes 35
+  survived  assets/js/logic.js:5  number: 26 becomes 27
+  survived  assets/js/logic.js:5  number: 37 becomes 38
+  survived  assets/js/logic.js:7  number: 74 becomes 75
+  survived  assets/js/logic.js:7  number: 58 becomes 59
+  survived  assets/js/logic.js:8  word: 'Restoration' becomes 'tesla-red'
+  survived  assets/js/logic.js:8  word: 'Restoration' becomes 'porsche'
+  survived  assets/js/logic.js:8  word: 'Restoration' becomes 'olive-sedan'
+  survived  assets/js/logic.js:8  number: 66 becomes 67
+  killed    assets/js/logic.js:13  word: 'tesla-red' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:13  word: 'tesla-red' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:13  word: 'tesla-red' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:13  word: 'tesla-red' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:14  word: 'porsche' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:14  word: 'porsche' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:14  word: 'porsche' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:15  word: 'blue-crossover' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:15  word: 'blue-crossover' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:15  word: 'blue-crossover' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:15  word: 'blue-crossover' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:16  word: 'green-mustang' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:16  word: 'green-mustang' becomes 'ZEEKR'. exit 1
+  killed    assets/js/logic.js:17  word: 'olive-sedan' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:17  word: 'olive-sedan' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:17  word: 'olive-sedan' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:17  word: 'olive-sedan' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:17  word: 'olive-sedan' becomes 'ZEEKR'. exit 1
+  survived  assets/js/logic.js:17  word: 'ZEEKR' becomes 'Restoration'
+  survived  assets/js/logic.js:17  word: 'ZEEKR' becomes 'blue-crossover'
+  killed    assets/js/logic.js:18  word: 'mustang' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:18  word: 'mustang' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:18  word: 'mustang' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:19  word: 'green-suv' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:19  word: 'green-suv' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:20  word: 'motorcycle' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:27  word: 'tesla-red' becomes 'ZEEKR'. exit 1
+  killed    assets/js/logic.js:28  word: 'blue-crossover' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:28  word: 'blue-crossover' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:28  word: 'blue-crossover' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:28  word: 'blue-crossover' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:28  word: 'blue-crossover' becomes 'ZEEKR'. exit 1
+  killed    assets/js/logic.js:29  word: 'porsche' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:29  word: 'porsche' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:29  word: 'porsche' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:29  word: 'porsche' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:30  word: 'green-mustang' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:30  word: 'green-mustang' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:30  word: 'mustang' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:30  word: 'mustang' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:30  word: 'mustang' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:31  word: 'olive-sedan' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:31  word: 'olive-sedan' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:31  word: 'olive-sedan' becomes 'ZEEKR'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:32  word: 'green-suv' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:33  word: 'motorcycle' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:33  word: 'motorcycle' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:33  word: 'motorcycle' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:40  number: 214.06423466666666 becomes 215.06423466666666
+  survived  assets/js/logic.js:43  number: 117.51353338835587 becomes 118.51353338835587
+  survived  assets/js/logic.js:46  word: 'Novaliches' becomes 'blue-crossover'
+  survived  assets/js/logic.js:46  word: 'Novaliches' becomes 'green-mustang'
+  survived  assets/js/logic.js:46  word: 'Novaliches' becomes 'olive-sedan'
+  survived  assets/js/logic.js:46  number: 214.05751466666666 becomes 215.05751466666666
+  killed    assets/js/logic.js:50  compare: === becomes !==. exit 1
+  survived  assets/js/logic.js:56  word: 'Vios' becomes 'Restoration'
+  survived  assets/js/logic.js:56  word: 'Vios' becomes 'tesla-red'
+  survived  assets/js/logic.js:56  word: 'Vios' becomes 'porsche'
+  survived  assets/js/logic.js:56  word: 'Vios' becomes 'blue-crossover'
+  survived  assets/js/logic.js:56  word: 'Vios' becomes 'olive-sedan'
+  killed    assets/js/logic.js:56  word: 'Sedan' becomes 'tesla-red'. exit 1
+  survived  assets/js/logic.js:56  word: 'Fortuner' becomes 'Restoration'
+  survived  assets/js/logic.js:56  word: 'Fortuner' becomes 'porsche'
+  survived  assets/js/logic.js:56  word: 'Fortuner' becomes 'blue-crossover'
+  survived  assets/js/logic.js:56  word: 'Fortuner' becomes 'green-mustang'
+  killed    assets/js/logic.js:56  word: 'SUV' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:56  word: 'SUV' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:56  word: 'SUV' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:56  word: 'SUV' becomes 'green-mustang'. exit 1
+  survived  assets/js/logic.js:56  word: 'Hilux' becomes 'Restoration'
+  survived  assets/js/logic.js:56  word: 'Hilux' becomes 'tesla-red'
+  survived  assets/js/logic.js:56  word: 'Hilux' becomes 'porsche'
+  survived  assets/js/logic.js:56  word: 'Hilux' becomes 'green-mustang'
+  survived  assets/js/logic.js:56  word: 'Hilux' becomes 'olive-sedan'
+  killed    assets/js/logic.js:56  word: 'Pickup' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:56  word: 'Pickup' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:56  word: 'Pickup' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:56  word: 'Pickup' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:57  word: 'City' becomes 'Restoration'
+  survived  assets/js/logic.js:57  word: 'City' becomes 'tesla-red'
+  survived  assets/js/logic.js:57  word: 'City' becomes 'green-mustang'
+  survived  assets/js/logic.js:57  word: 'City' becomes 'olive-sedan'
+  killed    assets/js/logic.js:57  word: 'Sedan' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:57  word: 'Sedan' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:57  word: 'Sedan' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:57  word: 'Sedan' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:57  word: 'Sedan' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:57  word: 'CR-V' becomes 'tesla-red'
+  survived  assets/js/logic.js:57  word: 'CR-V' becomes 'blue-crossover'
+  killed    assets/js/logic.js:57  word: 'SUV' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:57  word: 'SUV' becomes 'tesla-red'. exit 1
+  survived  assets/js/logic.js:57  word: 'Brio' becomes 'porsche'
+  survived  assets/js/logic.js:57  word: 'Brio' becomes 'blue-crossover'
+  survived  assets/js/logic.js:57  word: 'Brio' becomes 'olive-sedan'
+  killed    assets/js/logic.js:57  word: 'Hatchback' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:57  word: 'Hatchback' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:57  word: 'Hatchback' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:57  word: 'Hatchback' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:57  word: 'Hatchback' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:58  word: 'Sedan' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:58  word: 'Sedan' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:58  word: 'Sedan' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:58  word: 'Sedan' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:58  word: 'Sedan' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:58  word: 'SUV' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:58  word: 'SUV' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:58  word: 'SUV' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:58  word: 'Triton' becomes 'tesla-red'
+  survived  assets/js/logic.js:58  word: 'Triton' becomes 'porsche'
+  survived  assets/js/logic.js:58  word: 'Triton' becomes 'green-mustang'
+  killed    assets/js/logic.js:58  word: 'Pickup' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:58  word: 'Pickup' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:58  word: 'Pickup' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:59  word: 'Almera' becomes 'blue-crossover'
+  survived  assets/js/logic.js:59  word: 'Almera' becomes 'olive-sedan'
+  killed    assets/js/logic.js:59  word: 'Sedan' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:59  word: 'Sedan' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:59  word: 'Sedan' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:59  word: 'Sedan' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:59  word: 'Sedan' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:59  word: 'Terra' becomes 'Restoration'
+  survived  assets/js/logic.js:59  word: 'Terra' becomes 'tesla-red'
+  survived  assets/js/logic.js:59  word: 'Terra' becomes 'porsche'
+  survived  assets/js/logic.js:59  word: 'Terra' becomes 'olive-sedan'
+  killed    assets/js/logic.js:59  word: 'SUV' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:59  word: 'SUV' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:59  word: 'SUV' becomes 'green-mustang'. exit 1
+  survived  assets/js/logic.js:59  word: 'Navara' becomes 'Restoration'
+  survived  assets/js/logic.js:59  word: 'Navara' becomes 'tesla-red'
+  survived  assets/js/logic.js:59  word: 'Navara' becomes 'porsche'
+  survived  assets/js/logic.js:59  word: 'Navara' becomes 'blue-crossover'
+  survived  assets/js/logic.js:59  word: 'Navara' becomes 'olive-sedan'
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:59  word: 'Pickup' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:60  word: 'Mustang' becomes 'Restoration'
+  survived  assets/js/logic.js:60  word: 'Mustang' becomes 'tesla-red'
+  survived  assets/js/logic.js:60  word: 'Mustang' becomes 'blue-crossover'
+  survived  assets/js/logic.js:60  word: 'Mustang' becomes 'green-mustang'
+  survived  assets/js/logic.js:60  word: 'Mustang' becomes 'olive-sedan'
+  killed    assets/js/logic.js:60  word: 'Coupe' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:60  word: 'Coupe' becomes 'green-mustang'. exit 1
+  survived  assets/js/logic.js:60  word: 'Everest' becomes 'Restoration'
+  survived  assets/js/logic.js:60  word: 'Everest' becomes 'tesla-red'
+  survived  assets/js/logic.js:60  word: 'Everest' becomes 'blue-crossover'
+  survived  assets/js/logic.js:60  word: 'Everest' becomes 'green-mustang'
+  survived  assets/js/logic.js:60  word: 'Everest' becomes 'olive-sedan'
+  killed    assets/js/logic.js:60  word: 'SUV' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:60  word: 'SUV' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:60  word: 'SUV' becomes 'green-mustang'. exit 1
+  survived  assets/js/logic.js:60  word: 'Ranger' becomes 'Restoration'
+  survived  assets/js/logic.js:60  word: 'Ranger' becomes 'green-mustang'
+  survived  assets/js/logic.js:60  word: 'Ranger' becomes 'olive-sedan'
+  killed    assets/js/logic.js:60  word: 'Pickup' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:60  word: 'Pickup' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:60  word: 'Pickup' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:60  word: 'Pickup' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:60  word: 'Pickup' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:62  number: 1 becomes 0. exit 1
+  killed    assets/js/logic.js:62  number: 1.3 becomes 2.3. exit 1
+  killed    assets/js/logic.js:66  number: 1 becomes 0. exit 1
+  killed    assets/js/logic.js:68  word: 'Flexible' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:68  word: 'Flexible' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:68  word: 'Flexible' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:68  word: 'Flexible' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:68  word: 'Flexible' becomes 'olive-sedan'. exit 1
+  survived  assets/js/logic.js:70  number: 6000 becomes 6001
+  killed    assets/js/logic.js:71  word: 'en-PH' becomes 'Restoration'. exit 1
+  survived  assets/js/logic.js:71  word: 'en-PH' becomes 'porsche'
+  survived  assets/js/logic.js:71  word: 'en-PH' becomes 'olive-sedan'
+  killed    assets/js/logic.js:71  word: 'currency' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:71  word: 'currency' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:71  word: 'currency' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:71  word: 'PHP' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:71  word: 'PHP' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:71  word: 'PHP' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:71  word: 'PHP' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:71  number: 0 becomes 1. exit 1
+  killed    assets/js/logic.js:74  condition: BASE[goal] === null || SIZES[type] === null becomes true. exit 1
+  killed    assets/js/logic.js:74  condition: BASE[goal] === null || SIZES[type] === null becomes false. exit 1
+  killed    assets/js/logic.js:74  operand: delete BASE[goal] === null ||. exit 1
+  killed    assets/js/logic.js:74  logic: || becomes &&. exit 1
+  killed    assets/js/logic.js:74  compare: === becomes !==. exit 1
+  killed    assets/js/logic.js:77  compare: === becomes !==. exit 1
+  killed    assets/js/logic.js:77  number: 1.25 becomes 2.25. exit 1
+  killed    assets/js/logic.js:78  number: 0 becomes 1. exit 1
+  killed    assets/js/logic.js:78  number: 1.1 becomes 2.1. exit 1
+  killed    assets/js/logic.js:79  compare: === becomes !==. exit 1
+  killed    assets/js/logic.js:79  compare: === becomes !==. exit 1
+  killed    assets/js/logic.js:79  number: 0 becomes 1. exit 1
+  killed    assets/js/logic.js:79  number: 1.15 becomes 2.15. exit 1
+  killed    assets/js/logic.js:80  arithmetic: * becomes /. exit 1
+  killed    assets/js/logic.js:80  arithmetic: * becomes /. exit 1
+  killed    assets/js/logic.js:80  number: 100 becomes 101. exit 1
+  killed    assets/js/logic.js:80  number: 100 becomes 101. exit 1
+  killed    assets/js/logic.js:88  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:88  number: 0 becomes 1. exit 1
+  killed    assets/js/logic.js:88  number: 0 becomes 1. exit 1
+  killed    assets/js/logic.js:91  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:93  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:93  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:95  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:95  arithmetic: + becomes -. exit 1
+  survived  assets/js/logic.js:100  word: 'en-US' becomes 'porsche'
+  killed    assets/js/logic.js:100  word: 'en-US' becomes 'blue-crossover'. exit 1
+  survived  assets/js/logic.js:100  word: 'en-US' becomes 'green-mustang'
+  killed    assets/js/logic.js:100  word: 'UTC' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:100  word: 'UTC' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:100  word: 'UTC' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:100  word: 'UTC' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:101  word: 'long' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:101  word: 'long' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:101  word: 'long' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:101  word: 'long' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:102  word: 'long' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:102  word: 'long' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:102  word: 'long' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:102  word: 'long' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:102  word: 'numeric' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:103  word: 'numeric' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:103  word: 'numeric' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:103  word: 'numeric' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:103  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:103  word: 'short' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:103  word: 'short' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:105  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:105  arithmetic: * becomes /. exit 1
+  killed    assets/js/logic.js:105  number: 10 becomes 11. exit 1
+  killed    assets/js/logic.js:106  number: 6 becomes 7. exit 1
+  killed    assets/js/logic.js:106  arithmetic: % becomes *. exit 1
+  killed    assets/js/logic.js:106  number: 7 becomes 8. exit 1
+  killed    assets/js/logic.js:109  number: 12 becomes 13. exit 1
+  killed    assets/js/logic.js:109  number: 12 becomes 13. exit 1
+  killed    assets/js/logic.js:109  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:109  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:109  number: 2 becomes 3. exit 1
+  killed    assets/js/logic.js:109  word: '0' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:109  word: '0' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:109  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:112  word: '-' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:112  word: '-' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:112  word: '-' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:112  word: '-' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:113  word: '00' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:113  word: '00' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:113  word: '00' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:113  word: '00' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:114  number: 2 becomes 3. exit 1
+  killed    assets/js/logic.js:114  number: 2 becomes 3. exit 1
+  survived  assets/js/logic.js:114  word: '0' becomes 'porsche'
+  survived  assets/js/logic.js:114  word: '0' becomes 'blue-crossover'
+  survived  assets/js/logic.js:114  word: '0' becomes 'green-mustang'
+  survived  assets/js/logic.js:114  word: '0' becomes 'olive-sedan'
+  killed    assets/js/logic.js:114  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:114  word: '00' becomes 'Restoration'. exit 1
+  killed    assets/js/logic.js:114  word: '00' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:114  word: '00' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:114  word: '00' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:115  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:115  word: 'TEMPLATE' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:115  word: 'TEMPLATE' becomes 'porsche'. exit 1
+  killed    assets/js/logic.js:115  word: 'TEMPLATE' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:115  word: 'TEMPLATE' becomes 'olive-sedan'. exit 1
+  killed    assets/js/logic.js:116  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:116  word: 'T' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:116  word: 'T' becomes 'green-mustang'. exit 1
+  killed    assets/js/logic.js:116  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:116  word: 'T' becomes 'tesla-red'. exit 1
+  killed    assets/js/logic.js:116  word: 'T' becomes 'blue-crossover'. exit 1
+  killed    assets/js/logic.js:116  arithmetic: + becomes -. exit 1
+  killed    assets/js/logic.js:117  arithmetic: + becomes -. exit 1

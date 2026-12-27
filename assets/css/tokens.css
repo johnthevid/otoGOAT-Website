@@ -17,6 +17,7 @@
 
   /* Color: lines */
   --color-line:#303030;      /* decoration only: section and card edges */
+  --color-line-list:#3a3a3a; /* decoration only: lines between rows */
   --color-line-control:#777; /* edges of controls, 3:1 or more on all surfaces */
 
   /* Color: text */
@@ -26,13 +27,21 @@
   /* Color: red */
   --color-red:#e50920;       /* fills, and headings of 24px or more */
   --color-red-press:#c7081b; /* hover and press of a red fill */
-  --color-red-text:#ff5360;  /* small red text: links in cards, errors */
+  --color-red-text:#ff5360;  /* small red text on black: links in cards, errors */
+  --color-red-ink:#b80a1c;   /* small red text on a sheet */
+
+  /* Color: sheet. Forms and confirmations are on a light sheet. */
+  --color-sheet:#f5f5f3;
+  --color-ink:#111;
+  --color-ink-muted:#555;
+  --color-line-sheet:#c9c9c5;        /* decoration only */
+  --color-line-sheet-control:#767676;/* edges of controls, 4:1 or more */
+  --color-map:#0b0d10;
 
   /* Type */
   --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
   --font-body:Manrope,Arial,sans-serif;
-  --text-headline:clamp(40px,5vw,76px);
-  --text-name:clamp(26px,2.5vw,43px);
+  --text-headline:clamp(48px,5vw,72px);
   --text-title:24px;
   --text-card:20px;
   --text-body:16px;
@@ -48,7 +57,9 @@
   --space-6:32px;
   --space-7:48px;
   --space-8:72px;
-  --gutter:5%;
+  --gutter:max(clamp(32px,6.67vw,96px),50vw - 624px); /* 96px at the sides of a 1440px window */
+  --section-top:clamp(80px,8.34vw,120px); /* above a section title */
+  --title-gap:56px;                       /* below a section title */
 
   /* Shape */
   --slant:-17deg;            /* the race cut */
@@ -65,7 +76,11 @@
   --time-base:280ms;         /* open, close, confirm */
   --time-drive:720ms;        /* the intro arrow only */
 
+  --ease-camera:cubic-bezier(.45,0,.15,1);
+  --time-camera:1100ms;      /* the map and the planner photo */
+
   --focus:2px solid #fff;
 }
-@media(max-width:760px){:root{--text-headline:clamp(38px,10vw,62px);--gutter:6%;--space-8:48px}}
-@media(prefers-reduced-motion:reduce){:root{--time-fast:0ms;--time-base:0ms;--time-drive:0ms}}
+/* 900px and less is the phone layout. Use the same number in each file. */
+@media(max-width:900px){:root{--slant:-12deg;--text-headline:46px;--gutter:20px;--section-top:64px;--title-gap:30px;--space-8:48px}}
+@media(prefers-reduced-motion:reduce){:root{--time-fast:0ms;--time-base:0ms;--time-drive:0ms;--time-camera:0ms}}

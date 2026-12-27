@@ -1,0 +1,24 @@
+$ python3 verify/check.py reserve
+mutate reserve
+files server.py
+planted 9 edits from the list you wrote.
+killed    9. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     9 of 9 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    server.py:106  edit: no unique slot. exit 1
+  killed    server.py:83  edit: key not saved. exit 1
+  killed    server.py:83  edit: plan not saved. exit 1
+  killed    server.py:85  edit: transaction stays open. exit 1
+  killed    server.py:55  edit: contact is missing in the answer. exit 1
+  killed    server.py:106  edit: one slot for all branches. exit 1
+  killed    server.py:78  edit: a second try does not change the booking. exit 1
+  killed    server.py:79  edit: changes a different booking. exit 1
+  killed    server.py:68  edit: a second try makes a second booking. exit 1

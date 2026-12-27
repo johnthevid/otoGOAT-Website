@@ -1,0 +1,32 @@
+$ python3 verify/check.py requests
+mutate requests
+files server.py
+planted 12 edits from the list you wrote.
+killed    11. The check failed on a planted defect.
+survived  1. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     11 of 12 caught of the defects that ran, 91.7%.
+
+survivors. Each is a defect the check did not notice.
+  server.py:65  edit: no lock
+
+next. Read each survivor: is it a gap in the check, or an edit that changes nothing? For a gap, add a case that fails with that defect in, then run this again. --min <percent> makes a lower score exit 1.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    server.py:281  edit: a short queue. exit 1
+  killed    server.py:231  edit: cancel without a password. exit 1
+  killed    server.py:186  edit: open records. exit 1
+  killed    server.py:229  edit: other websites. exit 1
+  killed    server.py:246  edit: long plan. exit 1
+  killed    server.py:243  edit: long field. exit 1
+  killed    server.py:196  edit: taken times show. exit 1
+  killed    server.py:218  edit: private files are public. exit 1
+  killed    server.py:267  edit: status not saved. exit 1
+  survived  server.py:65  edit: no lock
+  killed    server.py:243  edit: any contact. exit 1
+  killed    server.py:150  edit: no video ranges. exit 1

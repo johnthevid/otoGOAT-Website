@@ -1,0 +1,19 @@
+# made by 100x verify mutate
+# command: python3 verify/check.py again
+# defect: server.py:91 edit: a cancelled slot stays taken
+# exit: 1
+# digest: 98f3835cac6905bf
+FAIL  again. a planted defect made the check fail at server.py:91: edit: a cancelled slot stays taken (exit 1)
+Traceback (most recent call last):
+  File "<project>/verify/check.py", line 293, in <module>
+    print("pass", name + ":", checks[name]())
+                              ~~~~~~~~~~~~^^
+  File "<project>/verify/check.py", line 151, in check_again
+    assert reserve(db, SLOTS[slot], "new")["reference"] != f"R{n}"
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/verify/check.py", line 41, in reserve
+    return server.reserve(db, ("Car", branch, "Tint", "me"), day, time, "plan", key)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/server.py", line 71, in reserve
+    raise Taken from None
+server.Taken
