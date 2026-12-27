@@ -1,1 +1,6 @@
 __pycache__/
+.wrangler/
+node_modules/
+demo/files/
+demo/pages/
+demo/.dev.vars

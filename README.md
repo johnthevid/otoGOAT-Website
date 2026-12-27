@@ -21,3 +21,5 @@ The map pictures in `assets/map` come from Overture Maps and OpenStreetMap data.
 ## Checks
 
 Run `python verify/check.py`. It uses a temporary database and no other software. It checks the booking rules on the real server code. `node verify/logic.mjs` checks the sample prices, the dates and the calendar links. `verify/ledger.tsv` lists each rule and how we showed that its check can fail.
+
+The public demo on Cloudflare is in `demo`. Read `demo/README.md` before you publish a change.
