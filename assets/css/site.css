@@ -291,7 +291,7 @@ html:not([data-page=home]) .intro,html[data-intro=seen] .intro{display:none}
  .tile[aria-pressed=true]::after{opacity:0}
  .tile>:is(b,.tile-mark){position:absolute;z-index:2;left:20px}
  .tile-1>:is(b,.tile-mark){left:15px}.tile-3>:is(b,.tile-mark){left:38px}
- .tile b{bottom:14px;font-size:16px;font-weight:800;line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
+ .tile b{bottom:14px;font-size:min(16px,4.2vw);font-weight:800;line-height:1.2;letter-spacing:-.015em;white-space:nowrap}
  .tile-mark{bottom:42px;isolation:isolate;display:grid;place-items:center;width:44px;height:34px}
  .tile-mark::before,.tile-mark::after{content:"";position:absolute;inset:0;z-index:-1;background:#080808b3;transform:skewX(-12deg)}
  .tile-mark::after{background:var(--color-red);opacity:0;transition:opacity 300ms}
