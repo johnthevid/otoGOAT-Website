@@ -1,0 +1,10 @@
+# made by 100x verify mutate
+# command: node verify/logic.mjs
+# defect: assets/js/logic.js:13 word: 'tesla-red' becomes 'Restoration'
+# exit: 1
+# digest: 7bf1da29c15a481a
+FAIL  prices. a planted defect made the check fail at assets/js/logic.js:13: word: 'tesla-red' becomes 'Restoration' (exit 1)
+pass prices: 480 prices
+pass plans: 2976 plans
+pass dates: 800 days
+FAIL bookings: Tesla Model 3 + actual - expected  + null - 'tesla-red'

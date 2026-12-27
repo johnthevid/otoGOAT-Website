@@ -1,109 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT Staff</title><meta name="robots" content="noindex">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OtoGOAT Staff</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/components.css">
-<style>
-/* Layout of this page only. The rest is the design system. */
-.bar,main{padding:var(--space-5) max(5vw,var(--space-4))}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;background:var(--color-black);border-bottom:1px solid var(--color-line)}
-.bar img{display:block;width:180px;height:auto}
-main{max-width:1150px;margin:auto}
-h2{margin:var(--space-7) 0 var(--space-4);font:800 var(--text-title)/1.3 var(--font-body);letter-spacing:0;text-transform:none}
-.metrics,.rows{display:grid;gap:var(--space-3)}
-.metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:var(--space-4)}
-.rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.metric,.rows .panel{padding:var(--space-4);overflow-wrap:anywhere}
-.metric{color:var(--color-text-muted);font-size:var(--text-small)}
-.metric strong{display:block;color:var(--color-text);font-size:32px;line-height:1.3;font-variant-numeric:tabular-nums}
-.rows h3{margin-bottom:var(--space-2);font-size:var(--text-card)}
-.rows p{white-space:pre-line}
-.toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--space-3)}
-.toolbar .field{flex:0 1 280px;margin:0}
-</style></head><body><header class="bar"><img src="/assets/brand/logo.svg" width="1348" height="242" alt="OtoGOAT"><a class="btn btn--secondary" href="/">Visit site</a></header><main><h1 class="headline">Staff back office</h1><h2>Website activity</h2><p>All branches · All time on this computer. Page views count page loads. CTA clicks count marked action links and recommendation requests. Quiz completions count visits to the results step.</p><div class="metrics" id="metrics"></div><p>Inquiry rate = saved inquiries ÷ page views. Repeat visits and submissions count.</p><h2>Inquiry inbox</h2><div class="toolbar"><label class="field">Branch <select id="branch"><option value="">All branches</option></select></label><button class="btn btn--secondary" id="refresh">Refresh</button></div><p class="message" id="notice" role="status"></p><div class="rows" id="rows"></div><h2>Assessment appointments</h2><div class="rows" id="appointments"></div></main><script>
-const el = id => document.getElementById(id);
-let records;
-function node(tag, text) {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  return element;
-}
-function render() {
-  const counts = records.counts;
-  const total = records.inquiries.length;
-  const rate = counts.view ? (100 * total / counts.view).toFixed(1) + '%' : '—';
-  el('metrics').replaceChildren();
-  for (const [label, value] of Object.entries({'Page views': counts.view || 0, 'CTA clicks': counts.cta || 0,
-    'Quiz completions': counts.quiz || 0, 'Inquiries': total, 'Inquiry rate': rate})) {
-    const card = node('div', label);
-    card.className = 'panel metric';
-    card.append(node('strong', value));
-    el('metrics').append(card);
-  }
-  const appointments = records.bookings.filter(b => !el('branch').value || b.branch === el('branch').value);
-  el('appointments').replaceChildren();
-  if (!appointments.length) el('appointments').append(node('p','No appointments for this selection.'));
-  for (const booking of appointments) {
-    const card = node('article','');
-    card.className = 'panel';
-    card.append(node('h3',booking.day + ' · ' + booking.time + ' Manila'),
-      node('p',[booking.branch,booking.vehicle,booking.service,booking.contact,booking.reference].join(' · ')));
-    if (booking.plan) card.append(node('p',booking.plan));
-    if (booking.cancelled) card.append(node('strong','Cancelled'));
-    else {
-      const cancel = node('button','Cancel reservation');
-      cancel.className = 'btn btn--secondary';
-      cancel.onclick = async () => {
-        if (!confirm('Cancel this reservation and release the time?')) return;
-        cancel.disabled = true;
-        try {
-          const response = await fetch('/api/cancel-booking',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({reference:booking.reference})});
-          if (!response.ok) throw new Error();
-          await refresh();
-        } catch { cancel.disabled = false; el('notice').textContent = 'Could not confirm cancellation. Refresh to check.'; }
-      };
-      card.append(cancel);
-    }
-    el('appointments').append(card);
-  }
-  el('rows').replaceChildren();
-  const filtered = records.inquiries.filter(row => !el('branch').value || row.branch === el('branch').value);
-  el('notice').textContent = filtered.length ? filtered.length + ' inquiries shown.' : 'No inquiries for this selection.';
-  for (const row of filtered) {
-    const card = node('article', '');
-    card.className = 'panel';
-    const label = node('label', 'Status ');
-    label.className = 'field';
-    const select = document.createElement('select');
-    records.statuses.forEach(status => select.add(new Option(status,status,false,status === row.status)));
-    select.onchange = async () => {
-      select.disabled = true;
-      try {
-        const response = await fetch('/api/status', {method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({id:row.id,status:select.value})});
-        if (!response.ok) throw new Error();
-        row.status = select.value;
-        el('notice').textContent = 'Status saved.';
-      } catch {
-        select.value = row.status;
-        el('notice').textContent = 'Status update could not be confirmed. Refresh to check.';
-      } finally {select.disabled = false;}
-    };
-    label.append(select);
-    card.append(node('h3', row.vehicle),node('p',[row.branch,row.service,row.contact,row.created + ' UTC'].join('\n')),label);
-    if (row.plan) card.append(node('p',row.plan));
-    el('rows').append(card);
-  }
-}
-async function refresh() {
-  try {
-    const response = await fetch('/api/staff');
-    if (!response.ok) throw new Error();
-    records = await response.json();
-    if (el('branch').options.length === 1) records.branches.forEach(b => el('branch').add(new Option(b,b)));
-    render();
-  } catch {el('notice').textContent = 'Could not load staff records. Please refresh.';}
-}
-el('branch').onchange = render;
-el('refresh').onclick = refresh;
-refresh();
-</script></body></html>
+<link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/staff.css">
+<script type="module" src="/assets/js/staff.js"></script></head><body>
+<header class="staff-side"><img class="logo" src="/assets/brand/logo.svg" width="1348" height="242" alt="OtoGOAT"><span class="narrow staff-demo">Local demo</span>
+<nav aria-label="Staff"><button type="button" data-tab="today"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#home"/></svg>Today</button><button type="button" data-tab="inbox"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#mail"/></svg>Inquiries<b class="badge" id="badge" hidden></b></button><button type="button" data-tab="calendar"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#calendar"/></svg>Calendar</button><button type="button" data-tab="people"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#people"/></svg>Customers</button><button type="button" data-tab="stats"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#chart"/></svg><span class="wide">Website activity</span><span class="narrow">Activity</span></button></nav>
+<a class="visit" href="/" aria-label="Visit site"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#out"/></svg><span class="wide">Visit site</span></a></header>
+<main><div class="staff-head"><div><p class="wide" id="longDay"></p><h1 id="title"></h1><p class="narrow" id="shortDay"></p></div>
+<label class="narrow" id="branchField"><select id="branchSelect" aria-label="Branch"></select></label>
+<label class="find" id="findField"><svg class="icon" aria-hidden="true" style="width:22px;height:22px"><use href="/assets/brand/icons.svg#search"/></svg><input type="search" id="find" aria-label="Find a car or a customer" placeholder="Find a car or a customer"></label></div>
+<div class="filters wide" id="branches" role="group" aria-label="Branch"></div>
+<p class="message message--error" id="notice" role="alert" hidden></p>
+<div id="view"><p>We are loading the bookings…</p></div></main>
+</body></html>

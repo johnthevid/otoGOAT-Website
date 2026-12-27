@@ -1,0 +1,7 @@
+# made by 100x verify mutate
+# command: python3 verify/check.py schedule
+# defect: server.py:34 edit: 31 days
+# exit: 1
+# digest: 49c1ce7b5d69cdf4
+FAIL  schedule. a planted defect made the check fail at server.py:34: edit: 31 days (exit 1)
+FAIL schedule: the times are wrong

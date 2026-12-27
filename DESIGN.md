@@ -14,10 +14,14 @@ colors:
   line-control: "#777777"
   text: "#ffffff"
   text-muted: "#c4c4c4"
+  sheet: "#f5f5f3"
+  ink: "#111111"
+  ink-muted: "#555555"
+  red-ink: "#b80a1c"
 typography:
   headline:
     fontFamily: "Barlow Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(40px, 5vw, 76px)"
+    fontSize: "clamp(48px, 5vw, 72px)"
     fontWeight: 900
     lineHeight: 0.91
     letterSpacing: "-0.025em"
@@ -76,9 +80,9 @@ components:
     rounded: "{rounded.sm}"
     padding: "11px 12px"
     height: "48px"
-  option-selected:
-    backgroundColor: "{colors.selected}"
-    rounded: "{rounded.md}"
+  sheet:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
 ---
 
 # Design System: OtoGOAT
@@ -127,10 +131,10 @@ The headline can be big. The words below it state facts.
 | Button | It opens |
 |---|---|
 | Get an estimate | The planner |
-| Get a quote | The quote form, or sends it |
+| Get a quote | The form in quote mode, or sends it |
 | Book an assessment | The form in booking mode, or sends it |
 
-Links that only move the customer, such as "Explore featured builds" and "Choose this service", keep their own names. The service texts in the first table wait for the owner's approval.
+Links that only move the customer, such as "See all builds" and "Choose this service", keep their own names. The service texts in the first table wait for the owner's approval.
 
 ## Logo
 
@@ -155,11 +159,14 @@ Links that only move the customer, such as "Explore featured builds" and "Choose
 
 The page is a dark workshop at night. Light falls on clean paint, and one red line shows the way out. The interface stays black and quiet, so the car is the brightest thing on the screen.
 
-Speed comes from three signs only: the race cut on buttons, the italic headline and the arrow. All other parts are square and calm.
+Speed comes from three signs only: the race cut, the italic headline and the arrow. All other parts are square and calm.
+
+OtoGOAT is an actual business. The page is serious and premium. Do not use neon, game screens or game words.
 
 **Key Characteristics:**
 - Black surfaces, one red, white text
-- Slanted actions, square content
+- One slanted action in each section, square content
+- Pictures and movement before text
 - Big italic headlines, plain small text
 - Real workshop photos with sharp reflections
 
@@ -178,6 +185,10 @@ Black, white and one red. The cars supply all other color.
 - **Line** (#303030): decoration only. **Control edge** (#777777): 3.6 to 1 or more on all surfaces.
 - **Text** (#ffffff) and **second text** (#c4c4c4): 9.3 to 1 or more.
 
+### Sheet
+- **Sheet** (#f5f5f3) with **ink** (#111111): forms, the booking card and the branch card on a phone. **Second ink** (#555555).
+- **Red on a sheet** (#b80a1c): error text. The class `.sheet` changes the red and gray tokens, so the parts work on both surfaces.
+
 ### Named Rules
 **The One Red Rule.** Red means "go here" or "this is the result". If red is only decoration, remove it.
 **The 24 Pixel Rule.** Do not use race red for text smaller than 24px. Its contrast on the page is 4.19 to 1. Use #ff5360.
@@ -187,7 +198,7 @@ Black, white and one red. The cars supply all other color.
 
 **Display Font:** Barlow Condensed 900 italic. **Body Font:** Manrope. Both files are in `assets/fonts/` with their SIL Open Font License. The pages do not call Google.
 
-- **Headline** (900 italic, 38 to 76px, 0.91): capitals, two parts, and the second part is red. Use one for each section.
+- **Headline** (900 italic, 48 to 72px on a computer, 46px on a phone, 0.91): capitals, two parts, and the second part is red. Use one for each section.
 - **Title** (800, 24px, 1.3): the heading of a form step or a panel.
 - **Card title** (800, 20px, 1.3).
 - **Body** (500, 16px, 1.5): a maximum of 65 characters on a line.
@@ -197,33 +208,51 @@ Black, white and one red. The cars supply all other color.
 
 ## Layout
 
-- The side margin is 5% on desktop and 6% on a phone. The masthead and the hero keep the margins of the approved design.
-- The layout changes at 1100px (service cards) and 760px (phone).
-- Space uses the steps 4, 8, 12, 16, 24, 32, 48 and 72. Some values from the approved design, such as 14px between cards, stay as they are.
-- A form or tool has a headline on the left and a panel on the right. On a phone they stack.
+- The side margin is 96px on a computer and 20px on a phone (`--gutter`).
+- On a computer, a section has 120px above its title and 56px below it. On a phone, it has 64px and 30px.
+- The layout changes one time, at 900px. `.wide` shows only on a computer. `.narrow` shows only on a phone.
+- Space uses the steps 4, 8, 12, 16, 24, 32, 48 and 72. Some values from the chosen screens stay as they are.
+- A section with a map or a car photo goes to the edges of the window. The text keeps the side margin.
 
 ## Elevation & Depth
 
-There are no shadows on panels. A lighter black shows that a part is nearer. Only the round handle of the comparison has a shadow (`0 2px 9px #0006`), because it is on a photo. The ember line has the only glow.
+There are no shadows on panels. A lighter black shows that a part is nearer. Only the round handle of the comparison and the map pins have a shadow, because they are on a picture. The ember line has the only glow.
 
 ## Shapes
 
-- **The race cut:** action buttons slant 17 degrees. The slant is on the background, so the text stays upright. Cards, forms and photos never slant.
+- **The race cut:** the main action slants 17 degrees on a computer and 12 degrees on a phone. The slant is on the background, so the text stays upright. The service lanes and the four photo tiles of the home page have the same direction. Cards, forms and all other photos stay square.
 - Corners are 4px (buttons, inputs, tags), 6px (photos, options, thumbnails) and 8px (panels, dialogs).
 - A slanted button goes 8px past its box. `.btn` has a margin for this. In a full-width space, use `.btn--block`.
 
 ## Components
 
-- **Button** (`.btn`, `.btn--secondary`, `.btn--block`): 48px high. Hover: darker red and 2px up. Focus: white 2px outline. Disabled: gray with an edge. Busy: set `aria-busy="true"`. Use one red button in each section.
-- **Link** (`.link`, `.link--red`): underlined, with a 44px touch area.
-- **Panel and card** (`.panel`, `.card`): the link of a card is always at the bottom.
-- **Field** (`.field`): the label is above the input. The edge is white on hover and red when the value is wrong.
-- **Option** (`.option`): the full row is the touch area. The chosen row has a red tint and a checked box.
-- **Steps** (`.steps`): the current step is red and has `aria-current="step"`.
-- **Message** (`.message`, `.message--error`, `.confirm`): an error has an icon, not only a color.
-- **Segmented control** (`.segmented`), **vehicle picker** (`.thumbs`), **disclosure** (`.disclosure`), **dialog** (`.dialog`).
+**The Different Button Rule.** Do not use the same button for each action.
+
+| Part | Use |
+|---|---|
+| `.btn` | The one main action of a section. Red and slanted. |
+| `.box` with `--white`, `--line`, `--black` or `--ink` | A second action, such as directions, calendar and Back. |
+| `.more` | Text with an arrow. It goes to another place. |
+| `.square`, `.bare` | An icon only: next, previous, close. It needs an `aria-label`. |
+| `.link`, `.under` | A small text action. |
+
+- **Button states:** a control is 48px high or more. Focus: a 2px line. Disabled: gray. Busy: set `aria-busy="true"`.
+- **Sheet** (`.sheet`), with **tabs** (`.tabs`), **chips** (`.chip`) and **branch choice** (`.pick`). A chosen part is black.
+- **Goal** (`.goal`): the full row is the touch area. The chosen row has a red bar and a check.
+- **Steps** (`.steps`): the current step has a red line and `aria-current="step"`.
+- **Message** (`.message`, `.message--error`): an error has an icon, not only a color.
+- **Picture picker** (`.thumbs`), **label** (`.label`), **panel** (`.panel`), **field** (`.field`), **price lines** (`.price-lines`).
 - **Finish comparison** (`.compare`): set `--split` from the range input. Use two real photos of the same car, angle and light.
-- **Icons** (`assets/brand/icons.svg`): line icons, 24px grid. Use `<svg class="icon"><use href="/assets/brand/icons.svg#pin"/></svg>`.
+- **Icons** (`assets/brand/icons.svg`): line icons, 24px grid. Use `<svg class="icon"><use href="/assets/brand/icons.svg#place"/></svg>`.
+
+### Screens
+
+Dex chose the design of the home page, the phone menu, the two booking confirmations and the staff back office on 2026-12-27. Do not change them without a request.
+
+- **Map** (`assets/map/`, `assets/js/map.js`): real streets in the brand colors. Always show the credit "© OpenStreetMap contributors, Overture Maps Foundation". The Ortigas Extension pin is not confirmed.
+- **Booking confirmation, computer:** a red line drives on the real street to the branch. The card then shows the saved booking.
+- **Booking confirmation, phone:** the film comes off the car and shows "You're booked."
+- **Staff back office** (`staff.css`, `staff.js`): easy to read at a glance. Numbers first, then pictures of the cars, then text. The red button is a rectangle here. The colors of the status dots are for staff only.
 
 ### Photos
 1. Show sharp light lines in clean paint. The reflection is the proof.
@@ -234,9 +263,10 @@ There are no shadows on panels. A lighter black shows that a part is nearer. Onl
 6. Show hands at work: film, squeegee, wash.
 
 ### Motion
-- 180ms for hover and press. 280ms for open, close and confirm. 720ms for the intro arrow only.
-- The arrow moves from left to right. The ember line is under the main headline only.
-- If the visitor asks for reduced motion, the intro, the hero video, the ember movement and the transitions stop.
+- 180ms for hover and press. 280ms for open, close and confirm. 720ms for the intro arrow only. 1100ms for the map and the planner photo.
+- Move only `transform` and `opacity`. Other properties can make a phone slow.
+- The intro arrow moves from left to right. The ember line is under the main headline only.
+- If the visitor asks for reduced motion, all movement stops and each part shows its last state.
 
 ## Do's and Don'ts
 
@@ -247,7 +277,8 @@ There are no shadows on panels. A lighter black shows that a part is nearer. Onl
 - **Do** show real work with the consent of the car owner.
 
 ### Don't:
-- **Don't** slant cards, forms, photos or the logo.
+- **Don't** slant cards, forms or the logo.
+- **Don't** make a section of plain text cards. Show a picture, a map or a control.
 - **Don't** show a computer-made "before" photo on the public site.
 - **Don't** use yellow or hexagons as graphics. They belong to the workshop photos.
 - **Don't** put a claim, price, warranty or review on the site without proof from the owner.

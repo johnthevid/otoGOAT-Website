@@ -1,0 +1,7 @@
+# made by 100x verify mutate
+# command: python3 verify/check.py cancel
+# defect: server.py:77 edit: cancels more than one
+# exit: 1
+# digest: 66d02054dbc7433c
+FAIL  cancel. a planted defect made the check fail at server.py:77: edit: cancels more than one (exit 1)
+FAIL cancel: the number of changed bookings is wrong

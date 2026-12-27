@@ -1,0 +1,27 @@
+ts	id	event	commit	hash	note	result
+2026-12-27T05:41:20Z	reserve	add	588f9c0	895cea84d6d852e0	reserve saves one record for a free slot, refuses a taken slot, and gives the same record for the same request key.	unchecked
+2026-12-27T05:41:20Z	cancel	add	588f9c0	895cea84d6d852e0	cancel and restore change one booking only, and one branch, day and time never has two active bookings.	unchecked
+2026-12-27T05:41:20Z	again	add	588f9c0	895cea84d6d852e0	After a cancel, a customer can reserve that slot again, if its time is not past.	unchecked
+2026-12-27T05:41:20Z	schedule	add	588f9c0	895cea84d6d852e0	The server gives and accepts only times that are not past, from today to 30 days ahead, at a real branch.	unchecked
+2026-12-27T05:41:21Z	requests	add	588f9c0	895cea84d6d852e0	20 requests at the same time give one booking, and only staff can see or change records.	unchecked
+2026-12-27T05:41:21Z	prices	add	588f9c0	1e6939eac50d30c1	Each sample price agrees with the price list, and each plan total is the sum of its prices.	unchecked
+2026-12-27T05:41:21Z	reserve	run	588f9c0	895cea84d6d852e0	exit 0, 14.3 s	holds
+2026-12-27T05:41:35Z	cancel	run	588f9c0	895cea84d6d852e0	exit 0, 11 s	holds
+2026-12-27T05:41:46Z	again	run	588f9c0	895cea84d6d852e0	exit 0, 2 s	holds
+2026-12-27T05:41:48Z	schedule	run	588f9c0	895cea84d6d852e0	exit 0, 0.3 s	holds
+2026-12-27T05:41:48Z	requests	run	588f9c0	895cea84d6d852e0	exit 0, 0.7 s	holds
+2026-12-27T05:41:49Z	prices	run	588f9c0	1e6939eac50d30c1	exit 0, 0.4 s	holds
+2026-12-27T05:42:04Z	reserve	mutate	588f9c0	895cea84d6d852e0	killed 7, survived 0, invalid 0. 7 planted. Report in verify/mutation/reserve.txt	killed 7 of 7
+2026-12-27T05:42:16Z	cancel	mutate	588f9c0	895cea84d6d852e0	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/cancel.txt	killed 4 of 4
+2026-12-27T05:42:18Z	again	mutate	588f9c0	895cea84d6d852e0	killed 2, survived 0, invalid 0. 2 planted. Report in verify/mutation/again.txt	killed 2 of 2
+2026-12-27T05:42:20Z	schedule	mutate	588f9c0	895cea84d6d852e0	killed 8, survived 0, invalid 0. 8 planted. Report in verify/mutation/schedule.txt	killed 8 of 8
+2026-12-27T05:42:22Z	requests	mutate	588f9c0	895cea84d6d852e0	killed 11, survived 0, invalid 0. 11 planted. Report in verify/mutation/requests.txt	killed 11 of 11
+2026-12-27T05:42:53Z	prices	mutate	588f9c0	1e6939eac50d30c1	killed 224, survived 76, invalid 0. 300 planted of 520 possible, seed 1. Report in verify/mutation/prices.txt	killed 224 of 300
+2026-12-27T05:43:09Z	waived-assets-js-booked-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-dom-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-home-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-map-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-site-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-staff-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-planner-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
+2026-12-27T05:43:09Z	waived-assets-js-contact-js	waive	588f9c0		Page code: it shows data and moves parts. The rules are in logic.js and server.py. A browser test used each flow.	waived
